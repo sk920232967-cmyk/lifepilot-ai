@@ -63,27 +63,27 @@ export default function DailyReviewPage() {
       ) : (
         <div className="space-y-6">
           <div className="grid grid-cols-2 gap-4 sm:grid-cols-4">
-            <div className="glass-card-hover rounded-2xl p-4">
-              <div className="text-xs text-slate-500 dark:text-zinc-400">Completed</div>
-              <div className="mt-1 text-2xl font-bold tabular-nums text-emerald-500">
+            <div className="neon-card-emerald rounded-2xl p-4">
+              <div className="text-xs font-medium text-emerald-400">Completed</div>
+              <div className="mt-1 text-2xl font-bold tabular-nums text-emerald-400">
                 {latestReview.completed_count}
               </div>
             </div>
-            <div className="glass-card-hover rounded-2xl p-4">
-              <div className="text-xs text-slate-500 dark:text-zinc-400">Rescheduled</div>
-              <div className="mt-1 text-2xl font-bold tabular-nums text-amber-500">
+            <div className="neon-card-amber rounded-2xl p-4">
+              <div className="text-xs font-medium text-amber-400">Rescheduled</div>
+              <div className="mt-1 text-2xl font-bold tabular-nums text-amber-400">
                 {latestReview.rescheduled_tasks.length}
               </div>
             </div>
-            <div className="glass-card-hover rounded-2xl p-4">
-              <div className="text-xs text-slate-500 dark:text-zinc-400">Focus Time</div>
+            <div className="neon-card-cyan rounded-2xl p-4">
+              <div className="text-xs font-medium text-cyan-400">Focus Time</div>
               <div className="mt-1 text-2xl font-bold tabular-nums">
                 {latestReview.focus_minutes}m
               </div>
             </div>
-            <div className="glass-card-hover rounded-2xl p-4">
-              <div className="text-xs text-slate-500 dark:text-zinc-400">Monthly Delta</div>
-              <div className="mt-1 text-2xl font-bold tabular-nums text-indigo-500">
+            <div className="neon-card-violet rounded-2xl p-4">
+              <div className="text-xs font-medium text-violet-300">Monthly Delta</div>
+              <div className="mt-1 text-2xl font-bold tabular-nums text-violet-300">
                 +{latestReview.monthly_progress_delta}%
               </div>
             </div>

@@ -3,6 +3,7 @@
 import React, { useState } from 'react';
 import { CalendarRange, Edit3, Plus, Sparkles, Trash2 } from 'lucide-react';
 import { useLifePilot } from '@/context/LifePilotContext';
+import { GlowProgressBar } from '@/components/CosmicUI';
 import { MonthlyTarget, Priority } from '@/types/lifepilot';
 
 export default function MonthlyGoalsPage() {
@@ -235,15 +236,12 @@ export default function MonthlyGoalsPage() {
 
               <div className="mt-4 flex items-center justify-between text-xs text-slate-500 dark:text-zinc-400">
                 <span>Deadline: {mt.deadline}</span>
-                <span className="font-semibold text-indigo-500">
+                <span className="font-bold tabular-nums text-cyan-400">
                   {mt.progress_percent}% complete
                 </span>
               </div>
-              <div className="mt-2 h-2 w-full overflow-hidden rounded-full bg-slate-100 dark:bg-zinc-800">
-                <div
-                  className="h-full rounded-full bg-indigo-500 transition-all"
-                  style={{ width: `${mt.progress_percent}%` }}
-                />
+              <div className="mt-2.5">
+                <GlowProgressBar percent={mt.progress_percent} color="cosmic" />
               </div>
             </div>
           ))

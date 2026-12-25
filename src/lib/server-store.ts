@@ -162,6 +162,13 @@ export function createInitialData(userId: string, fullName = 'Suraj'): LifePilot
         status: 'in_progress',
         progress_percent: 15,
         dependencies: ['ms-5y-1'],
+        required_skills: ['AI Architecture', 'Capital Allocation', 'B2B Leadership'],
+        subtasks: [
+          { id: 'st-1', title: 'Build profitable AI SaaS product', completed: false },
+          { id: 'st-2', title: 'Compound diversified investment portfolio', completed: false },
+        ],
+        notes: 'Anchor annual net worth & recurring revenue checkpoints every December.',
+        ai_recommendations: ['Reinvest early engineering income into high-leverage AI product R&D.'],
         order_index: 1,
       },
       {
@@ -179,6 +186,13 @@ export function createInitialData(userId: string, fullName = 'Suraj'): LifePilot
         status: 'in_progress',
         progress_percent: 18,
         dependencies: ['ms-1y-1'],
+        required_skills: ['Product Discovery', 'LLM Systems', 'SaaS Distribution'],
+        subtasks: [
+          { id: 'st-3', title: 'Validate B2B workflow pain point with 10 users', completed: true },
+          { id: 'st-4', title: 'Launch MVP & reach first 20 paying teams', completed: false },
+        ],
+        notes: 'Focus on narrow, high-ROI enterprise workflows.',
+        ai_recommendations: ['Ship weekly customer-requested improvements before scaling ads.'],
         order_index: 2,
       },
       {
@@ -196,6 +210,13 @@ export function createInitialData(userId: string, fullName = 'Suraj'): LifePilot
         status: 'in_progress',
         progress_percent: 32,
         dependencies: [],
+        required_skills: ['Python', 'TypeScript', 'PyTorch', 'RAG & Agents', 'Executive English'],
+        subtasks: [
+          { id: 'st-5', title: 'Ship 6 full-stack AI apps on GitHub', completed: false },
+          { id: 'st-6', title: 'Complete 180 days of 30m English speaking', completed: false },
+        ],
+        notes: 'Core foundation year for technical depth and communication fluency.',
+        ai_recommendations: ['Pair every new concept with a deployed demo and written breakdown.'],
         order_index: 3,
       },
       {
@@ -432,6 +453,57 @@ export function createInitialData(userId: string, fullName = 'Suraj'): LifePilot
       },
     ],
     daily_reviews: [],
+    habits: [
+      {
+        id: 'hab-1',
+        title: '2 Hours Deep Work Coding',
+        category: 'Engineering',
+        target_days_per_week: 6,
+        completed_dates: [today, yesterday],
+        created_at: nowIso,
+      },
+      {
+        id: 'hab-2',
+        title: '30m English Speaking & Summary',
+        category: 'Communication',
+        target_days_per_week: 7,
+        completed_dates: [today],
+        created_at: nowIso,
+      },
+      {
+        id: 'hab-3',
+        title: '45m Strength & Mobility Training',
+        category: 'Health',
+        target_days_per_week: 5,
+        completed_dates: [yesterday],
+        created_at: nowIso,
+      },
+    ],
+    vault_notes: [
+      {
+        id: 'note-1',
+        title: 'Production RAG Architecture Checklist',
+        content:
+          '1. Hybrid search (BM25 + dense embeddings)\n2. Reranking top-20 chunks to top-5\n3. Grounded citation verification & latency budgeting (<800ms TTFT).',
+        category: 'Playbook',
+        resource_url: 'https://ai.google.dev',
+        goal_id: 'goal-ai-engineer',
+        tags: ['AI', 'RAG', 'Architecture'],
+        created_at: nowIso,
+        updated_at: nowIso,
+      },
+      {
+        id: 'note-2',
+        title: 'B2B AI SaaS Positioning Ideas',
+        content:
+          'Target repetitive back-office document & workflow bottlenecks where accuracy and auditability justify $299–$999/mo pricing.',
+        category: 'Idea',
+        goal_id: 'goal-ai-company',
+        tags: ['Startup', 'SaaS', 'GTM'],
+        created_at: nowIso,
+        updated_at: nowIso,
+      },
+    ],
     ai_conversations: [
       {
         id: 'msg-welcome',
@@ -477,7 +549,15 @@ export function getUserStore(userId = 'local-default', fullName = 'Suraj'): Life
     db[userId] = createInitialData(userId, fullName);
     writeDbFile(db);
   }
-  return db[userId];
+  const store = db[userId];
+  // Hydrate newly added collections for existing stores
+  if (!Array.isArray(store.habits) || !Array.isArray(store.vault_notes)) {
+    const seed = createInitialData(userId, fullName);
+    store.habits = store.habits || seed.habits;
+    store.vault_notes = store.vault_notes || seed.vault_notes;
+    writeDbFile(db);
+  }
+  return store;
 }
 
 export function saveUserStore(userId: string, data: LifePilotData): LifePilotData {

@@ -16,6 +16,33 @@ import { useLifePilot } from '@/context/LifePilotContext';
 const EXAMPLE_PROMPT =
   'I want to become an AI Engineer, build my own AI company, improve my English, learn advanced programming, and achieve financial independence by 2036.';
 
+const MENTOR_MODES = [
+  {
+    label: 'Goal Analyzer',
+    prompt: 'Analyze my current goals for realism, timeline, and potential bottlenecks.',
+  },
+  {
+    label: 'Skill Gap Analyzer',
+    prompt: 'What are the biggest skill gaps between my current level and my 2036 goals?',
+  },
+  {
+    label: 'Progress Analyzer',
+    prompt: 'Evaluate my current task and milestone completion pace and suggest adjustments.',
+  },
+  {
+    label: 'Smart Task Suggestions',
+    prompt: 'Suggest 3 high-leverage daily tasks I should focus on this week.',
+  },
+  {
+    label: 'Weekly Planning',
+    prompt: 'Create a realistic weekly execution plan for my top goals.',
+  },
+  {
+    label: 'Dependency Analysis',
+    prompt: 'Identify dependencies between my goals so I sequence them in the right order.',
+  },
+];
+
 function renderFormattedText(text: string) {
   const parts = text.split(/(\*\*[^*]+\*\*)/g);
   return parts.map((part, idx) => {
@@ -105,9 +132,9 @@ function AssistantContent() {
               <Bot className="h-5 w-5" />
             </div>
             <div>
-              <h1 className="text-base font-semibold">AI Planning Assistant</h1>
+              <h1 className="text-base font-semibold">AI Mentor</h1>
               <p className="text-xs text-slate-500 dark:text-zinc-400">
-                Explain your future goals in natural language — I&apos;ll structure a realistic plan.
+                Goal Analyzer, Skill Gaps, Dependencies & Roadmap Architect
               </p>
             </div>
           </div>
@@ -182,6 +209,18 @@ function AssistantContent() {
               {error}
             </div>
           )}
+          <div className="mb-2 flex flex-wrap gap-1.5">
+            {MENTOR_MODES.map((m) => (
+              <button
+                key={m.label}
+                type="button"
+                onClick={() => setInput(m.prompt)}
+                className="rounded-full border border-indigo-500/25 bg-indigo-500/10 px-2.5 py-1 text-[10px] font-semibold text-indigo-400 transition hover:bg-indigo-500/20"
+              >
+                {m.label}
+              </button>
+            ))}
+          </div>
           <div className="mb-2 flex items-center justify-between">
             <button
               type="button"

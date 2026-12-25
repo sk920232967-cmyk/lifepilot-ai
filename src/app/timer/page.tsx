@@ -156,10 +156,10 @@ function TimerContent() {
               <button
                 key={m.id}
                 onClick={() => switchMode(m.id)}
-                className={`rounded-xl px-3.5 py-1.5 text-xs font-semibold transition ${
+                className={`rounded-full px-4 py-1.5 text-xs font-semibold transition ${
                   mode === m.id
-                    ? 'bg-indigo-600 text-white'
-                    : 'border border-slate-200 text-slate-600 dark:border-white/10 dark:text-zinc-300'
+                    ? 'pill-active'
+                    : 'btn-secondary text-slate-600 dark:text-zinc-300'
                 }`}
               >
                 {m.label}
@@ -211,8 +211,9 @@ function TimerContent() {
               />
               <defs>
                 <linearGradient id="timerGrad" x1="0%" y1="0%" x2="100%" y2="0%">
-                  <stop offset="0%" stopColor="#6366f1" />
-                  <stop offset="100%" stopColor="#8b5cf6" />
+                  <stop offset="0%" stopColor="#22d3ee" />
+                  <stop offset="50%" stopColor="#6366f1" />
+                  <stop offset="100%" stopColor="#a78bfa" />
                 </linearGradient>
               </defs>
             </svg>

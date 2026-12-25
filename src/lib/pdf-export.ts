@@ -127,10 +127,14 @@ export async function exportRoadmapToPDF(data: LifePilotData): Promise<void> {
   autoTable(doc, {
     startY: 78,
     margin: { left: margin, right: margin },
-    head: [['Horizon', 'Milestone', 'Start', 'Deadline', 'Priority', 'Progress']],
+    head: [['Horizon', 'Milestone & Required Skills', 'Start', 'Deadline', 'Priority', 'Progress']],
     body: data.milestones.map((m) => [
       levelLabels[m.level] || m.level,
-      `${m.title}\n${m.description}`,
+      `${m.title}\n${m.description}${
+        m.required_skills && m.required_skills.length > 0
+          ? `\nSkills: ${m.required_skills.join(', ')}`
+          : ''
+      }`,
       m.start_date || '-',
       m.deadline || '-',
       m.priority.toUpperCase(),

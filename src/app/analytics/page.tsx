@@ -51,6 +51,16 @@ export default function AnalyticsPage() {
   );
   const streak = Math.max(completedDates.size, data.focus_sessions.length > 0 ? 1 : 0);
 
+  const habitChecks = (data.habits || []).reduce(
+    (sum, h) => sum + h.completed_dates.length,
+    0
+  );
+  const habitTarget = Math.max(1, (data.habits || []).length * 7);
+  const habitConsistency = Math.min(100, Math.round((habitChecks / habitTarget) * 100));
+  const completedMilestones = data.milestones.filter(
+    (m) => m.status === 'completed'
+  ).length;
+
   // Build 7-day productivity data
   const weeklyData = Array.from({ length: 7 }).map((_, idx) => {
     const d = new Date();
@@ -91,6 +101,8 @@ export default function AnalyticsPage() {
           { label: 'Total Focus Hours', value: `${totalFocusHours}h` },
           { label: 'Current Streak', value: `${streak}d` },
           { label: 'Roadmap Completion', value: `${roadmapCompletion}%` },
+          { label: 'Habit Consistency', value: `${habitConsistency}%` },
+          { label: 'Milestones Done', value: `${completedMilestones}/${data.milestones.length}` },
           {
             label: 'Monthly Targets',
             value: `${data.monthly_targets.length}`,

@@ -4,10 +4,13 @@ import React, { createContext, useCallback, useContext, useEffect, useState } fr
 import {
   DailyTask,
   FocusSession,
+  Goal,
+  Habit,
   LifePilotData,
   MonthlyTarget,
   Profile,
   RoadmapMilestone,
+  VaultNote,
 } from '@/types/lifepilot';
 
 interface AuthState {
@@ -46,6 +49,15 @@ interface LifePilotContextValue {
   }) => Promise<void>;
   deleteNotification: (id?: string) => Promise<void>;
   updateProfile: (updates: Partial<Profile>) => Promise<void>;
+  addGoal: (goal: Partial<Goal>) => Promise<void>;
+  updateGoal: (id: string, updates: Partial<Goal>) => Promise<void>;
+  deleteGoal: (id: string) => Promise<void>;
+  addHabit: (habit: Partial<Habit>) => Promise<void>;
+  toggleHabitDate: (id: string, date: string) => Promise<void>;
+  deleteHabit: (id: string) => Promise<void>;
+  addVaultNote: (note: Partial<VaultNote>) => Promise<void>;
+  updateVaultNote: (id: string, updates: Partial<VaultNote>) => Promise<void>;
+  deleteVaultNote: (id: string) => Promise<void>;
   requestBrowserNotifications: () => Promise<NotificationPermission | 'unsupported'>;
   sendBrowserNotification: (title: string, body: string, url?: string) => Promise<void>;
 }
@@ -351,6 +363,84 @@ export function LifePilotProvider({ children }: { children: React.ReactNode }) {
     []
   );
 
+  const addGoal = useCallback(async (goal: Partial<Goal>) => {
+    const res = await fetch('/api/goals', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(goal),
+    });
+    if (res.ok) setData((await res.json()).data);
+  }, []);
+
+  const updateGoal = useCallback(async (id: string, updates: Partial<Goal>) => {
+    const res = await fetch('/api/goals', {
+      method: 'PATCH',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ id, ...updates }),
+    });
+    if (res.ok) setData((await res.json()).data);
+  }, []);
+
+  const deleteGoal = useCallback(async (id: string) => {
+    const res = await fetch(`/api/goals?id=${encodeURIComponent(id)}`, {
+      method: 'DELETE',
+    });
+    if (res.ok) setData((await res.json()).data);
+  }, []);
+
+  const addHabit = useCallback(async (habit: Partial<Habit>) => {
+    const res = await fetch('/api/habits', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(habit),
+    });
+    if (res.ok) setData((await res.json()).data);
+  }, []);
+
+  const toggleHabitDate = useCallback(async (id: string, date: string) => {
+    const res = await fetch('/api/habits', {
+      method: 'PATCH',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ id, toggleDate: date }),
+    });
+    if (res.ok) setData((await res.json()).data);
+  }, []);
+
+  const deleteHabit = useCallback(async (id: string) => {
+    const res = await fetch(`/api/habits?id=${encodeURIComponent(id)}`, {
+      method: 'DELETE',
+    });
+    if (res.ok) setData((await res.json()).data);
+  }, []);
+
+  const addVaultNote = useCallback(async (note: Partial<VaultNote>) => {
+    const res = await fetch('/api/vault', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(note),
+    });
+    if (res.ok) setData((await res.json()).data);
+  }, []);
+
+  const updateVaultNote = useCallback(
+    async (id: string, updates: Partial<VaultNote>) => {
+      const res = await fetch('/api/vault', {
+        method: 'PATCH',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ id, ...updates }),
+      });
+      if (res.ok) setData((await res.json()).data);
+    },
+    []
+  );
+
+  const deleteVaultNote = useCallback(async (id: string) => {
+    const res = await fetch(`/api/vault?id=${encodeURIComponent(id)}`, {
+      method: 'DELETE',
+    });
+    if (res.ok) setData((await res.json()).data);
+  }, []);
+
   return (
     <LifePilotContext.Provider
       value={{
@@ -378,6 +468,15 @@ export function LifePilotProvider({ children }: { children: React.ReactNode }) {
         createNotification,
         deleteNotification,
         updateProfile,
+        addGoal,
+        updateGoal,
+        deleteGoal,
+        addHabit,
+        toggleHabitDate,
+        deleteHabit,
+        addVaultNote,
+        updateVaultNote,
+        deleteVaultNote,
         requestBrowserNotifications,
         sendBrowserNotification,
       }}

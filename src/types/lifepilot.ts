@@ -53,6 +53,12 @@ export interface Roadmap {
   updated_at: string;
 }
 
+export interface MilestoneSubtask {
+  id: string;
+  title: string;
+  completed: boolean;
+}
+
 export interface RoadmapMilestone {
   id: string;
   roadmap_id: string;
@@ -67,6 +73,10 @@ export interface RoadmapMilestone {
   status: MilestoneStatus;
   progress_percent: number;
   dependencies: string[];
+  required_skills?: string[];
+  subtasks?: MilestoneSubtask[];
+  notes?: string;
+  ai_recommendations?: string[];
   order_index: number;
 }
 
@@ -154,6 +164,27 @@ export interface AIConversationMessage {
   created_at: string;
 }
 
+export interface Habit {
+  id: string;
+  title: string;
+  category: string;
+  target_days_per_week: number;
+  completed_dates: string[]; // YYYY-MM-DD
+  created_at: string;
+}
+
+export interface VaultNote {
+  id: string;
+  title: string;
+  content: string;
+  category: 'Note' | 'Resource' | 'Idea' | 'Playbook';
+  resource_url?: string;
+  goal_id?: string | null;
+  tags: string[];
+  created_at: string;
+  updated_at: string;
+}
+
 export interface LifePilotData {
   profile: Profile;
   goals: Goal[];
@@ -165,4 +196,6 @@ export interface LifePilotData {
   notifications: AppNotification[];
   daily_reviews: DailyReview[];
   ai_conversations: AIConversationMessage[];
+  habits: Habit[];
+  vault_notes: VaultNote[];
 }
