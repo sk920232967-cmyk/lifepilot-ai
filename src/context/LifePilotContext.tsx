@@ -102,8 +102,29 @@ export function LifePilotProvider({ children }: { children: React.ReactNode }) {
   }, [applyThemeClass]);
 
   useEffect(() => {
-    refresh();
-  }, [refresh]);
+    let active = true;
+    fetch('/api/state', { cache: 'no-store' })
+      .then((res) => {
+        if (!res.ok) throw new Error('Failed to load workspace data');
+        return res.json();
+      })
+      .then((json) => {
+        if (!active) return;
+        setData(json.data);
+        setAuth(json.auth);
+        applyThemeClass(resolveTheme(json.data?.profile?.theme_preference || 'dark'));
+      })
+      .catch((err) => {
+        if (!active) return;
+        setError(err instanceof Error ? err.message : 'Unexpected error');
+      })
+      .finally(() => {
+        if (active) setLoading(false);
+      });
+    return () => {
+      active = false;
+    };
+  }, [applyThemeClass]);
 
   // Register Service Worker for background notifications
   useEffect(() => {

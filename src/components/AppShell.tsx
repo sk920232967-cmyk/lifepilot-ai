@@ -85,13 +85,16 @@ export function AppShell({ children }: { children: React.ReactNode }) {
   const [dateLabel, setDateLabel] = useState('');
 
   useEffect(() => {
-    setDateLabel(
-      new Date().toLocaleDateString('en-US', {
-        weekday: 'short',
-        month: 'short',
-        day: 'numeric',
-      })
-    );
+    const id = requestAnimationFrame(() => {
+      setDateLabel(
+        new Date().toLocaleDateString('en-US', {
+          weekday: 'short',
+          month: 'short',
+          day: 'numeric',
+        })
+      );
+    });
+    return () => cancelAnimationFrame(id);
   }, []);
 
   const unreadCount = data?.notifications.filter((n) => !n.read).length ?? 0;

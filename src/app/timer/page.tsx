@@ -18,17 +18,14 @@ function TimerContent() {
   const searchParams = useSearchParams();
   const [mode, setMode] = useState<TimerMode>('pomodoro');
   const [customMinutes, setCustomMinutes] = useState(45);
-  const [selectedTaskId, setSelectedTaskId] = useState<string>('');
+  const [selectedTaskId, setSelectedTaskId] = useState<string>(
+    () => searchParams.get('taskId') || ''
+  );
   const [secondsLeft, setSecondsLeft] = useState(25 * 60);
   const [running, setRunning] = useState(false);
   const [paused, setPaused] = useState(false);
   const endTimeRef = useRef<number | null>(null);
   const startedAtRef = useRef<string | null>(null);
-
-  useEffect(() => {
-    const qTask = searchParams.get('taskId');
-    if (qTask) setSelectedTaskId(qTask);
-  }, [searchParams]);
 
   const totalSeconds =
     (mode === 'custom' ? customMinutes : MODE_MINUTES[mode]) * 60;

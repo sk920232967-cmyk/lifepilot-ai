@@ -53,16 +53,11 @@ function AssistantContent() {
   const { data, setDataDirect } = useLifePilot();
   const router = useRouter();
   const searchParams = useSearchParams();
-  const [input, setInput] = useState('');
+  const [input, setInput] = useState(() => searchParams.get('prompt') || '');
   const [sending, setSending] = useState(false);
   const [generatingRoadmap, setGeneratingRoadmap] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const bottomRef = useRef<HTMLDivElement>(null);
-
-  useEffect(() => {
-    const q = searchParams.get('prompt');
-    if (q) setInput(q);
-  }, [searchParams]);
 
   useEffect(() => {
     bottomRef.current?.scrollIntoView({ behavior: 'smooth' });

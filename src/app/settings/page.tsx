@@ -7,9 +7,9 @@ import { useLifePilot } from '@/context/LifePilotContext';
 
 export default function SettingsPage() {
   const { data, auth, updateProfile, setTheme, refresh } = useLifePilot();
-  const [fullName, setFullName] = useState('');
-  const [focusHours, setFocusHours] = useState(4);
-  const [reminderTime, setReminderTime] = useState('08:00');
+  const [fullNameOverride, setFullNameOverride] = useState<string | null>(null);
+  const [focusHoursOverride, setFocusHoursOverride] = useState<number | null>(null);
+  const [reminderTimeOverride, setReminderTimeOverride] = useState<string | null>(null);
   const [aiProvider, setAiProvider] = useState<'gemini' | 'openai'>('gemini');
   const [apiKey, setApiKey] = useState('');
   const [aiStatus, setAiStatus] = useState<{ configured: boolean; provider: string }>({
@@ -18,13 +18,9 @@ export default function SettingsPage() {
   });
   const [savedMsg, setSavedMsg] = useState<string | null>(null);
 
-  useEffect(() => {
-    if (data) {
-      setFullName(data.profile.full_name);
-      setFocusHours(data.profile.daily_focus_hours);
-      setReminderTime(data.profile.morning_reminder_time);
-    }
-  }, [data]);
+  const fullName = fullNameOverride ?? data?.profile.full_name ?? '';
+  const focusHours = focusHoursOverride ?? data?.profile.daily_focus_hours ?? 4;
+  const reminderTime = reminderTimeOverride ?? data?.profile.morning_reminder_time ?? '08:00';
 
   useEffect(() => {
     fetch('/api/settings/ai-key')
@@ -101,7 +97,7 @@ export default function SettingsPage() {
             <input
               type="text"
               value={fullName}
-              onChange={(e) => setFullName(e.target.value)}
+              onChange={(e) => setFullNameOverride(e.target.value)}
               className="w-full rounded-xl border border-slate-200 bg-transparent px-3 py-2 text-sm outline-none dark:border-white/10"
             />
           </div>
@@ -115,7 +111,7 @@ export default function SettingsPage() {
               max={16}
               step={0.5}
               value={focusHours}
-              onChange={(e) => setFocusHours(Number(e.target.value))}
+              onChange={(e) => setFocusHoursOverride(Number(e.target.value))}
               className="w-full rounded-xl border border-slate-200 bg-transparent px-3 py-2 text-sm outline-none dark:border-white/10"
             />
           </div>
@@ -126,7 +122,7 @@ export default function SettingsPage() {
             <input
               type="time"
               value={reminderTime}
-              onChange={(e) => setReminderTime(e.target.value)}
+              onChange={(e) => setReminderTimeOverride(e.target.value)}
               className="w-full rounded-xl border border-slate-200 bg-transparent px-3 py-2 text-sm outline-none dark:border-white/10"
             />
           </div>

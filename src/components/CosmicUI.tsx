@@ -7,7 +7,6 @@ export function GlowProgressBar({
   height = 'h-1.5',
 }: {
   percent: number;
-  color?: 'cosmic' | 'emerald' | 'amber' | 'violet';
   height?: string;
 }) {
   const clamped = Math.max(0, Math.min(100, percent));
@@ -31,7 +30,6 @@ export function MiniSparkPill({
 }: {
   label: string;
   value: string | number;
-  accent?: 'emerald' | 'amber' | 'violet' | 'cyan';
   icon?: React.ReactNode;
 }) {
   return (
