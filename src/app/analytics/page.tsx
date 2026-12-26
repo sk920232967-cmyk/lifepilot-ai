@@ -61,7 +61,6 @@ export default function AnalyticsPage() {
     (m) => m.status === 'completed'
   ).length;
 
-  // Build 7-day productivity data
   const weeklyData = Array.from({ length: 7 }).map((_, idx) => {
     const d = new Date();
     d.setDate(d.getDate() - (6 - idx));
@@ -85,89 +84,82 @@ export default function AnalyticsPage() {
   return (
     <div className="space-y-6">
       <div>
-        <h1 className="text-2xl font-semibold tracking-tight">Analytics</h1>
-        <p className="mt-1 text-sm text-slate-500 dark:text-zinc-400">
-          Real-time execution metrics across goals, tasks, focus hours, and roadmap progress.
+        <h1 className="text-2xl font-bold">Analytics</h1>
+        <p className="mt-1 text-sm text-[var(--text-secondary)]">
+          Progress across goals, tasks, habits, and focus hours.
         </p>
       </div>
 
-      {/* Metrics Grid */}
-      <div className="grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-4">
+      <div className="grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-5">
         {[
           { label: 'Total Goals', value: totalGoals },
           { label: 'Completed Goals', value: completedGoals },
           { label: 'Pending Tasks', value: pendingTasks },
-          { label: "Today's Completion", value: `${todayCompletion}%` },
-          { label: 'Total Focus Hours', value: `${totalFocusHours}h` },
+          { label: "Today's Rate", value: `${todayCompletion}%` },
+          { label: 'Focus Hours', value: `${totalFocusHours}h` },
           { label: 'Current Streak', value: `${streak}d` },
-          { label: 'Roadmap Completion', value: `${roadmapCompletion}%` },
+          { label: 'Roadmap Progress', value: `${roadmapCompletion}%` },
           { label: 'Habit Consistency', value: `${habitConsistency}%` },
-          { label: 'Milestones Done', value: `${completedMilestones}/${data.milestones.length}` },
           {
-            label: 'Monthly Targets',
-            value: `${data.monthly_targets.length}`,
+            label: 'Milestones Done',
+            value: `${completedMilestones}/${data.milestones.length}`,
           },
+          { label: 'Monthly Targets', value: `${data.monthly_targets.length}` },
         ].map((item) => (
-          <div
-            key={item.label}
-            className="glass-card-hover rounded-2xl p-4"
-          >
-            <div className="text-xs text-slate-500 dark:text-zinc-400">
-              {item.label}
-            </div>
+          <div key={item.label} className="glass-card p-4">
+            <div className="text-xs text-[var(--text-secondary)]">{item.label}</div>
             <div className="mt-1.5 text-2xl font-bold tabular-nums">{item.value}</div>
           </div>
         ))}
       </div>
 
-      {/* Charts */}
       <div className="grid grid-cols-1 gap-6 lg:grid-cols-2">
-        <div className="glass-card rounded-2xl p-5">
-          <h2 className="mb-4 text-sm font-semibold">Weekly Productivity</h2>
+        <div className="glass-card p-5">
+          <h2 className="mb-4 text-sm font-semibold">Weekly Performance</h2>
           <div className="h-64 w-full">
             <ResponsiveContainer width="100%" height="100%">
               <BarChart data={weeklyData}>
-                <CartesianGrid strokeDasharray="3 3" stroke="rgba(148,163,184,0.15)" />
-                <XAxis dataKey="day" stroke="#94a3b8" fontSize={12} />
-                <YAxis stroke="#94a3b8" fontSize={12} allowDecimals={false} />
+                <CartesianGrid strokeDasharray="3 3" stroke="rgba(161,161,170,0.15)" />
+                <XAxis dataKey="day" stroke="#A1A1AA" fontSize={12} />
+                <YAxis stroke="#A1A1AA" fontSize={12} allowDecimals={false} />
                 <Tooltip
                   contentStyle={{
-                    backgroundColor: '#18181b',
-                    border: '1px solid rgba(255,255,255,0.1)',
-                    borderRadius: '12px',
-                    color: '#f4f4f5',
+                    backgroundColor: '#111113',
+                    border: '1px solid #27272A',
+                    borderRadius: '8px',
+                    color: '#FAFAFA',
                   }}
                 />
-                <Bar dataKey="completed" name="Completed" fill="#6366f1" radius={[6, 6, 0, 0]} />
-                <Bar dataKey="total" name="Scheduled" fill="#3f3f46" radius={[6, 6, 0, 0]} />
+                <Bar dataKey="completed" name="Completed" fill="#2563EB" radius={[4, 4, 0, 0]} />
+                <Bar dataKey="total" name="Scheduled" fill="#3F3F46" radius={[4, 4, 0, 0]} />
               </BarChart>
             </ResponsiveContainer>
           </div>
         </div>
 
-        <div className="glass-card rounded-2xl p-5">
+        <div className="glass-card p-5">
           <h2 className="mb-4 text-sm font-semibold">Monthly Targets Progress (%)</h2>
           <div className="h-64 w-full">
             <ResponsiveContainer width="100%" height="100%">
               <AreaChart data={monthlyData}>
-                <CartesianGrid strokeDasharray="3 3" stroke="rgba(148,163,184,0.15)" />
-                <XAxis dataKey="name" stroke="#94a3b8" fontSize={12} />
-                <YAxis stroke="#94a3b8" fontSize={12} domain={[0, 100]} />
+                <CartesianGrid strokeDasharray="3 3" stroke="rgba(161,161,170,0.15)" />
+                <XAxis dataKey="name" stroke="#A1A1AA" fontSize={12} />
+                <YAxis stroke="#A1A1AA" fontSize={12} domain={[0, 100]} />
                 <Tooltip
                   contentStyle={{
-                    backgroundColor: '#18181b',
-                    border: '1px solid rgba(255,255,255,0.1)',
-                    borderRadius: '12px',
-                    color: '#f4f4f5',
+                    backgroundColor: '#111113',
+                    border: '1px solid #27272A',
+                    borderRadius: '8px',
+                    color: '#FAFAFA',
                   }}
                 />
                 <Area
                   type="monotone"
                   dataKey="progress"
                   name="Progress %"
-                  stroke="#10b981"
-                  fill="#10b981"
-                  fillOpacity={0.2}
+                  stroke="#2563EB"
+                  fill="#2563EB"
+                  fillOpacity={0.14}
                 />
               </AreaChart>
             </ResponsiveContainer>

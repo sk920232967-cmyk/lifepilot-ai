@@ -72,21 +72,21 @@ export default function NotificationsPage() {
             onClick={handleEnableBrowser}
             className="btn-secondary inline-flex items-center gap-1.5 rounded-xl px-3.5 py-2 text-xs font-semibold"
           >
-            <Bell className="h-4 w-4 text-indigo-500" />
+            <Bell className="h-4 w-4" strokeWidth={1.5} />
             Browser Alerts: {permStatus}
           </button>
           <button
             onClick={handleSendMorningReminder}
-            className="btn-primary inline-flex items-center gap-1.5 rounded-xl px-3.5 py-2 text-xs font-semibold"
+            className="btn-primary inline-flex items-center gap-1.5 px-3.5 py-2 text-xs font-medium"
           >
-            Send Morning Target Alert
+            Send Morning Alert
           </button>
           <button
             onClick={handleScheduleBackground}
-            className="btn-secondary inline-flex items-center gap-1.5 rounded-xl px-3.5 py-2 text-xs font-semibold"
+            className="btn-secondary inline-flex items-center gap-1.5 px-3.5 py-2 text-xs font-medium"
           >
-            <Clock className="h-4 w-4 text-amber-500" />
-            Schedule 5s Background Alert
+            <Clock className="h-4 w-4" strokeWidth={1.5} />
+            Schedule 5s Alert
           </button>
         </div>
       </div>
@@ -121,29 +121,29 @@ export default function NotificationsPage() {
           data.notifications.map((n) => (
             <div
               key={n.id}
-              className={`rounded-2xl border p-4 transition ${
+              className={`rounded-lg border p-4 transition-colors duration-150 ease-out ${
                 n.read
-                  ? 'border-slate-200/60 bg-[var(--bg-surface)] opacity-75 dark:border-white/5'
-                  : 'border-indigo-500/30 bg-indigo-500/5'
+                  ? 'border-[var(--border-subtle)] bg-[var(--bg-surface)] opacity-70'
+                  : 'border-[#2563EB]/40 bg-[var(--bg-surface)]'
               }`}
             >
               <div className="flex items-start justify-between gap-3">
                 <div>
                   <div className="flex items-center gap-2">
-                    <span className="rounded bg-indigo-500/15 px-1.5 py-0.5 text-[10px] font-semibold uppercase text-indigo-500">
+                    <span className="rounded-[4px] border border-[var(--border-subtle)] bg-[var(--bg-subtle)] px-1.5 py-0.5 text-[10px] font-medium uppercase text-[var(--text-secondary)]">
                       {n.type.replace('_', ' ')}
                     </span>
                     <h3 className="text-sm font-semibold">{n.title}</h3>
                   </div>
-                  <p className="mt-1.5 whitespace-pre-line text-xs text-slate-600 dark:text-zinc-300">
+                  <p className="mt-1.5 whitespace-pre-line text-xs text-[var(--text-secondary)]">
                     {n.message}
                   </p>
                   {n.action_url && (
                     <Link
                       href={n.action_url}
-                      className="mt-2 inline-block text-xs font-semibold text-indigo-500 hover:underline"
+                      className="mt-2 inline-block text-xs font-medium text-[#2563EB] hover:underline"
                     >
-                      Open →
+                      Open
                     </Link>
                   )}
                 </div>
@@ -151,16 +151,16 @@ export default function NotificationsPage() {
                   {!n.read && (
                     <button
                       onClick={() => markNotificationRead(n.id, true)}
-                      className="rounded-lg bg-indigo-600 px-2.5 py-1 text-[11px] font-semibold text-white"
+                      className="btn-primary px-2.5 py-1 text-[11px] font-medium"
                     >
                       Mark read
                     </button>
                   )}
                   <button
                     onClick={() => deleteNotification(n.id)}
-                    className="rounded-lg p-1.5 text-slate-400 hover:text-rose-500"
+                    className="rounded-lg p-1.5 text-[var(--text-secondary)] hover:text-red-500"
                   >
-                    <Trash2 className="h-4 w-4" />
+                    <Trash2 className="h-4 w-4" strokeWidth={1.5} />
                   </button>
                 </div>
               </div>

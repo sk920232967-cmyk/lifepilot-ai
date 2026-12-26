@@ -89,10 +89,10 @@ export default function KnowledgeVaultPage() {
             <button
               key={cat}
               onClick={() => setCatFilter(cat)}
-              className={`rounded-full px-3.5 py-1.5 text-xs font-semibold transition ${
+              className={`rounded-lg px-3.5 py-1.5 text-xs font-medium transition-colors duration-150 ease-out ${
                 catFilter === cat
                   ? 'pill-active'
-                  : 'btn-secondary text-slate-600 dark:text-zinc-300'
+                  : 'btn-secondary text-[var(--text-secondary)]'
               }`}
             >
               {cat}
@@ -185,32 +185,32 @@ export default function KnowledgeVaultPage() {
             return (
               <div key={n.id} className="glass-card-hover rounded-2xl p-5">
                 <div className="flex items-start justify-between gap-2">
-                  <div className="flex items-center gap-2 text-[11px] font-semibold uppercase text-indigo-400">
-                    <BookOpen className="h-3.5 w-3.5" />
+                  <div className="flex items-center gap-2 text-xs font-medium uppercase text-[var(--text-secondary)]">
+                    <BookOpen className="h-3.5 w-3.5" strokeWidth={1.5} />
                     <span>{n.category}</span>
                   </div>
                   <button
                     onClick={() => deleteVaultNote(n.id)}
-                    className="rounded-lg p-1 text-slate-400 hover:bg-rose-500/15 hover:text-rose-400"
+                    className="rounded-lg p-1 text-[var(--text-secondary)] hover:bg-[var(--bg-subtle)] hover:text-red-500"
                   >
-                    <Trash2 className="h-4 w-4" />
+                    <Trash2 className="h-4 w-4" strokeWidth={1.5} />
                   </button>
                 </div>
                 <h3 className="mt-2 text-base font-semibold">{n.title}</h3>
-                <p className="mt-1.5 whitespace-pre-line text-xs leading-relaxed text-slate-500 dark:text-zinc-400">
+                <p className="mt-1.5 whitespace-pre-line text-xs leading-relaxed text-[var(--text-secondary)]">
                   {n.content}
                 </p>
                 <div className="mt-3 flex flex-wrap items-center gap-2">
                   {n.tags.map((t) => (
                     <span
                       key={t}
-                      className="rounded-full bg-indigo-500/10 px-2.5 py-0.5 text-[10px] font-medium text-indigo-400"
+                      className="rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-subtle)] px-2 py-0.5 text-[11px] text-[var(--text-secondary)]"
                     >
                       #{t}
                     </span>
                   ))}
                   {linkedGoal && (
-                    <span className="rounded-full bg-emerald-500/10 px-2.5 py-0.5 text-[10px] font-medium text-emerald-400">
+                    <span className="rounded-lg border border-[var(--border-subtle)] px-2 py-0.5 text-[11px] text-[var(--text-primary)]">
                       Goal: {linkedGoal.title}
                     </span>
                   )}
@@ -219,9 +219,9 @@ export default function KnowledgeVaultPage() {
                       href={n.resource_url}
                       target="_blank"
                       rel="noreferrer"
-                      className="ml-auto inline-flex items-center gap-1 text-xs font-medium text-cyan-400 hover:underline"
+                      className="ml-auto inline-flex items-center gap-1 text-xs font-medium text-[#2563EB] hover:underline"
                     >
-                      Open <ExternalLink className="h-3 w-3" />
+                      Open <ExternalLink className="h-3 w-3" strokeWidth={1.5} />
                     </a>
                   )}
                 </div>

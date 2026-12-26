@@ -92,17 +92,17 @@ export default function SmartCalendarPage() {
                 <button
                   key={dateStr}
                   onClick={() => setSelectedDate(dateStr)}
-                  className={`flex h-20 flex-col items-start justify-between rounded-xl border p-2 text-left transition ${
+                  className={`flex h-20 flex-col items-start justify-between rounded-lg border p-2 text-left transition-colors duration-150 ease-out ${
                     isSelected
-                      ? 'border-indigo-500 bg-indigo-500/15'
-                      : 'border-slate-200/70 hover:border-indigo-400/40 dark:border-white/[0.06]'
+                      ? 'border-[#2563EB] bg-[#2563EB]/10'
+                      : 'border-[var(--border-subtle)] hover:border-[var(--border-strong)]'
                   }`}
                 >
                   <span className="text-xs font-semibold">
                     {Number(dateStr.split('-')[2])}
                   </span>
                   {dayTasks.length > 0 && (
-                    <span className="rounded-md bg-indigo-500/20 px-1.5 py-0.5 text-[10px] font-semibold text-indigo-300">
+                    <span className="rounded-[4px] bg-[#2563EB]/15 px-1.5 py-0.5 text-[10px] font-medium text-[#2563EB]">
                       {dayTasks.length} task{dayTasks.length > 1 ? 's' : ''}
                     </span>
                   )}

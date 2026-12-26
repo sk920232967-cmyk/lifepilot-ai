@@ -122,34 +122,29 @@ export function AppShell({ children }: { children: React.ReactNode }) {
             onClick={() => setMobileOpen(false)}
             className="flex items-center gap-2.5 overflow-hidden"
           >
-            <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-indigo-500 to-violet-600 text-white shadow-sm">
-              <Compass className="h-4 w-4" />
+            <div className="flex h-7 w-7 shrink-0 items-center justify-center rounded-lg bg-[#2563EB] text-white">
+              <Compass className="h-4 w-4" strokeWidth={1.5} />
             </div>
             {!isCollapsed && (
               <div className="min-w-0">
-                <div className="flex items-center gap-1.5">
-                  <span className="truncate text-sm font-bold tracking-tight">
-                    LifePilot AI
-                  </span>
-                  <span className="rounded bg-indigo-500/15 px-1.5 py-0.5 text-[9px] font-bold uppercase text-indigo-400">
-                    OS
-                  </span>
+                <div className="truncate text-sm font-semibold tracking-tight text-[var(--text-primary)]">
+                  LifePilot
                 </div>
-                <div className="truncate text-[10px] text-slate-500 dark:text-zinc-400">
-                  Personal Life OS
+                <div className="truncate text-[11px] text-[var(--text-secondary)]">
+                  Personal Planner
                 </div>
               </div>
             )}
           </Link>
           <button
             onClick={() => setCollapsed(!collapsed)}
-            className="hidden rounded-lg p-1.5 text-slate-400 transition hover:bg-white/[0.06] hover:text-zinc-200 lg:block"
+            className="hidden rounded-lg p-1.5 text-[var(--text-secondary)] transition-colors duration-150 ease-out hover:bg-[var(--bg-subtle)] hover:text-[var(--text-primary)] lg:block"
             title={isCollapsed ? 'Expand sidebar' : 'Collapse sidebar'}
           >
             {isCollapsed ? (
-              <PanelLeftOpen className="h-4 w-4" />
+              <PanelLeftOpen className="h-4 w-4" strokeWidth={1.5} />
             ) : (
-              <PanelLeftClose className="h-4 w-4" />
+              <PanelLeftClose className="h-4 w-4" strokeWidth={1.5} />
             )}
           </button>
         </div>
@@ -158,7 +153,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
           {NAV_SECTIONS.map((section) => (
             <div key={section.title} className="space-y-0.5">
               {!isCollapsed && (
-                <div className="px-2.5 pb-1 text-[10px] font-semibold uppercase tracking-[0.14em] text-slate-400 dark:text-zinc-500">
+                <div className="px-2.5 pb-1 text-[10px] font-medium uppercase tracking-[0.08em] text-[var(--text-secondary)]">
                   {section.title}
                 </div>
               )}
@@ -175,29 +170,27 @@ export function AppShell({ children }: { children: React.ReactNode }) {
                     href={item.href}
                     onClick={() => setMobileOpen(false)}
                     title={isCollapsed ? item.label : undefined}
-                    className={`group relative flex items-center ${
+                    className={`group flex items-center ${
                       isCollapsed ? 'justify-center px-2' : 'justify-between px-2.5'
-                    } rounded-xl py-1.5 text-[13px] font-medium transition-all ${
+                    } rounded-lg py-1.5 text-[13px] font-medium transition-colors duration-150 ease-out ${
                       active
-                        ? 'bg-indigo-500/14 text-indigo-600 dark:bg-white/[0.08] dark:text-white'
-                        : 'text-slate-600 hover:bg-slate-200/50 hover:text-slate-900 dark:text-zinc-400 dark:hover:bg-white/[0.04] dark:hover:text-zinc-100'
+                        ? 'bg-[#2563EB]/10 text-[#2563EB]'
+                        : 'text-[var(--text-secondary)] hover:bg-[var(--bg-subtle)] hover:text-[var(--text-primary)]'
                     }`}
                   >
-                    {active && !isCollapsed && (
-                      <span className="absolute left-0 top-1.5 bottom-1.5 w-[2.5px] rounded-full bg-indigo-400" />
-                    )}
                     <span className="flex items-center gap-2.5">
                       <Icon
-                        className={`h-4 w-4 shrink-0 transition-colors ${
+                        strokeWidth={1.5}
+                        className={`h-4 w-4 shrink-0 ${
                           active
-                            ? 'text-indigo-500 dark:text-indigo-400'
-                            : 'text-slate-400 group-hover:text-slate-700 dark:text-zinc-500 dark:group-hover:text-zinc-300'
+                            ? 'text-[#2563EB]'
+                            : 'text-[var(--text-secondary)] group-hover:text-[var(--text-primary)]'
                         }`}
                       />
                       {!isCollapsed && <span>{item.label}</span>}
                     </span>
                     {!isCollapsed && item.href === '/notifications' && unreadCount > 0 && (
-                      <span className="rounded-full bg-indigo-500 px-1.5 py-0.5 text-[10px] font-bold text-white">
+                      <span className="rounded-[4px] bg-[#2563EB] px-1.5 py-0.5 text-[10px] font-semibold text-white">
                         {unreadCount}
                       </span>
                     )}
@@ -209,37 +202,37 @@ export function AppShell({ children }: { children: React.ReactNode }) {
         </div>
       </div>
 
-      <div className="mt-4 space-y-2 border-t border-slate-200/70 pt-3 dark:border-white/[0.08]">
+      <div className="mt-4 space-y-2 border-t border-[var(--border-subtle)] pt-3">
         <button
           onClick={() => setTheme(theme === 'dark' ? 'light' : 'dark')}
           className={`btn-secondary flex w-full items-center ${
             isCollapsed ? 'justify-center px-2' : 'justify-between px-3'
-          } rounded-xl py-1.5 text-xs font-medium`}
+          } py-1.5 text-xs font-medium`}
           title="Toggle theme"
         >
           <span className="flex items-center gap-2">
             {theme === 'dark' ? (
-              <Moon className="h-3.5 w-3.5 text-indigo-400" />
+              <Moon className="h-3.5 w-3.5" strokeWidth={1.5} />
             ) : (
-              <Sun className="h-3.5 w-3.5 text-amber-500" />
+              <Sun className="h-3.5 w-3.5" strokeWidth={1.5} />
             )}
-            {!isCollapsed && (theme === 'dark' ? 'Obsidian' : 'Light')}
+            {!isCollapsed && (theme === 'dark' ? 'Dark' : 'Light')}
           </span>
         </button>
 
-        <div className="glass-card rounded-xl p-2.5">
+        <div className="rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-2.5">
           <div className="flex items-center justify-between gap-2">
             <div className="flex min-w-0 items-center gap-2">
-              <div className="flex h-7 w-7 shrink-0 items-center justify-center rounded-lg bg-indigo-500/20 text-xs font-bold text-indigo-400">
+              <div className="flex h-7 w-7 shrink-0 items-center justify-center rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-subtle)] text-xs font-semibold text-[var(--text-primary)]">
                 {(data?.profile.full_name || 'S').slice(0, 1).toUpperCase()}
               </div>
               {!isCollapsed && (
                 <div className="min-w-0">
-                  <div className="truncate text-xs font-semibold">
+                  <div className="truncate text-xs font-medium text-[var(--text-primary)]">
                     {data?.profile.full_name || 'Suraj'}
                   </div>
-                  <div className="truncate text-[10px] text-slate-500 dark:text-zinc-400">
-                    {auth?.isSupabaseAuthenticated ? auth.email : 'Local Workspace'}
+                  <div className="truncate text-[11px] text-[var(--text-secondary)]">
+                    {auth?.isSupabaseAuthenticated ? auth.email : 'Local'}
                   </div>
                 </div>
               )}
@@ -249,17 +242,17 @@ export function AppShell({ children }: { children: React.ReactNode }) {
                 <button
                   onClick={handleSignOut}
                   title="Sign out"
-                  className="rounded-lg p-1 text-slate-400 hover:bg-white/10 hover:text-zinc-100"
+                  className="rounded-lg p-1 text-[var(--text-secondary)] hover:bg-[var(--bg-subtle)] hover:text-[var(--text-primary)]"
                 >
-                  <LogOut className="h-3.5 w-3.5" />
+                  <LogOut className="h-3.5 w-3.5" strokeWidth={1.5} />
                 </button>
               ) : (
                 <Link
                   href="/auth"
                   title="Sign in"
-                  className="rounded-lg p-1 text-indigo-400 hover:bg-indigo-500/15"
+                  className="rounded-lg p-1 text-[#2563EB] hover:bg-[#2563EB]/10"
                 >
-                  <LogIn className="h-3.5 w-3.5" />
+                  <LogIn className="h-3.5 w-3.5" strokeWidth={1.5} />
                 </Link>
               ))}
           </div>
@@ -269,11 +262,11 @@ export function AppShell({ children }: { children: React.ReactNode }) {
   );
 
   return (
-    <div className="ambient-bg flex min-h-screen bg-[var(--bg-canvas)] text-[var(--text-primary)]">
+    <div className="flex min-h-screen bg-[var(--bg-canvas)] text-[var(--text-primary)]">
       {/* Desktop Sidebar */}
       <aside
-        className={`hidden shrink-0 border-r border-slate-200/70 bg-white/70 backdrop-blur-xl transition-all duration-200 dark:border-white/[0.07] dark:bg-[#0b0d15]/85 lg:block ${
-          collapsed ? 'w-[72px]' : 'w-60'
+        className={`hidden shrink-0 border-r border-[var(--border-subtle)] bg-[var(--bg-surface)] transition-[width] duration-150 ease-out lg:block ${
+          collapsed ? 'w-[68px]' : 'w-60'
         }`}
       >
         <div className="sticky top-0 h-screen overflow-y-auto">
@@ -285,16 +278,16 @@ export function AppShell({ children }: { children: React.ReactNode }) {
       {mobileOpen && (
         <div className="fixed inset-0 z-50 flex lg:hidden">
           <div
-            className="fixed inset-0 bg-black/65 backdrop-blur-xs"
+            className="fixed inset-0 bg-black/50"
             onClick={() => setMobileOpen(false)}
           />
-          <aside className="relative z-10 w-68 max-w-[85vw] overflow-y-auto bg-[var(--bg-elevated)] shadow-2xl">
+          <aside className="relative z-10 w-68 max-w-[85vw] overflow-y-auto border-r border-[var(--border-subtle)] bg-[var(--bg-surface)]">
             <button
               onClick={() => setMobileOpen(false)}
-              className="absolute right-3 top-3 rounded-lg p-2 text-slate-500 hover:bg-slate-100 dark:text-zinc-400 dark:hover:bg-white/10"
+              className="absolute right-3 top-3 rounded-lg p-2 text-[var(--text-secondary)] hover:bg-[var(--bg-subtle)]"
               aria-label="Close navigation"
             >
-              <X className="h-5 w-5" />
+              <X className="h-5 w-5" strokeWidth={1.5} />
             </button>
             {sidebarContent(false)}
           </aside>
@@ -303,65 +296,63 @@ export function AppShell({ children }: { children: React.ReactNode }) {
 
       {/* Main Area */}
       <div className="flex min-w-0 flex-1 flex-col">
-        <header className="sticky top-0 z-30 flex items-center justify-between border-b border-slate-200/70 bg-white/75 px-4 py-3 backdrop-blur-xl dark:border-white/[0.07] dark:bg-[#090b12]/80 sm:px-6 lg:px-8">
+        <header className="sticky top-0 z-30 flex items-center justify-between border-b border-[var(--border-subtle)] bg-[var(--bg-surface)] px-4 py-3 sm:px-6 lg:px-8">
           <div className="flex items-center gap-3">
             <button
               onClick={() => setMobileOpen(true)}
-              className="rounded-lg p-2 text-slate-600 hover:bg-slate-100 dark:text-zinc-300 dark:hover:bg-white/10 lg:hidden"
+              className="rounded-lg p-2 text-[var(--text-secondary)] hover:bg-[var(--bg-subtle)] lg:hidden"
               aria-label="Open navigation"
             >
-              <Menu className="h-5 w-5" />
+              <Menu className="h-5 w-5" strokeWidth={1.5} />
             </button>
-            <div className="flex items-center gap-2 text-xs text-slate-500 dark:text-zinc-400">
-              <span className="hidden font-medium sm:inline">LifePilot OS</span>
+            <div className="flex items-center gap-2 text-xs text-[var(--text-secondary)]">
+              <span className="hidden sm:inline">LifePilot</span>
               <span className="hidden sm:inline">/</span>
-              <span className="font-semibold text-slate-900 dark:text-zinc-100">
+              <span className="font-medium text-[var(--text-primary)]">
                 {activeRoute.label}
               </span>
             </div>
           </div>
 
-          <div className="flex items-center gap-2.5">
+          <div className="flex items-center gap-2">
             {dateLabel && (
-              <span className="hidden rounded-full border border-slate-200/80 bg-white/60 px-3 py-1 text-[11px] font-medium text-slate-600 dark:border-white/10 dark:bg-white/[0.04] dark:text-zinc-300 md:inline-flex">
+              <span className="hidden rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-canvas)] px-3 py-1.5 text-xs text-[var(--text-secondary)] md:inline-flex">
                 {dateLabel}
               </span>
             )}
             <Link
               href="/tasks"
-              className="btn-secondary hidden items-center gap-1.5 rounded-xl px-3 py-1.5 text-xs font-semibold sm:inline-flex"
+              className="btn-secondary hidden items-center gap-1.5 px-3 py-1.5 text-xs font-medium sm:inline-flex"
             >
-              <Plus className="h-3.5 w-3.5 text-indigo-400" />
+              <Plus className="h-3.5 w-3.5" strokeWidth={1.5} />
               Tasks
             </Link>
             <Link
               href="/timer"
-              className="btn-primary inline-flex items-center gap-1.5 rounded-xl px-3 py-1.5 text-xs font-semibold"
+              className="btn-primary inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium"
             >
-              <Timer className="h-3.5 w-3.5" />
+              <Timer className="h-3.5 w-3.5" strokeWidth={1.5} />
               Focus
             </Link>
             <Link
               href="/notifications"
-              className="relative rounded-xl border border-slate-200/80 p-2 text-slate-600 transition hover:bg-slate-100 dark:border-white/10 dark:text-zinc-300 dark:hover:bg-white/10"
+              className="relative rounded-lg border border-[var(--border-subtle)] p-2 text-[var(--text-secondary)] transition-colors duration-150 ease-out hover:bg-[var(--bg-subtle)] hover:text-[var(--text-primary)]"
               aria-label="Notifications"
             >
-              <Bell className="h-4 w-4" />
+              <Bell className="h-4 w-4" strokeWidth={1.5} />
               {unreadCount > 0 && (
-                <span className="absolute right-1.5 top-1.5 h-2 w-2 rounded-full bg-indigo-500 ring-2 ring-[var(--bg-canvas)]" />
+                <span className="absolute right-1.5 top-1.5 h-2 w-2 rounded-full bg-[#2563EB]" />
               )}
             </Link>
           </div>
         </header>
 
-        <main className="mx-auto w-full max-w-7xl flex-1 p-4 sm:p-6 lg:p-8">
+        <main className="mx-auto w-full max-w-6xl flex-1 p-4 sm:p-6 lg:p-8">
           {loading ? (
             <div className="flex min-h-[60vh] items-center justify-center">
               <div className="flex flex-col items-center gap-3">
-                <div className="h-8 w-8 animate-spin rounded-full border-2 border-indigo-500 border-t-transparent" />
-                <p className="text-xs font-medium text-slate-500 dark:text-zinc-400">
-                  Loading LifePilot OS...
-                </p>
+                <div className="h-6 w-6 animate-spin rounded-full border-2 border-[#2563EB] border-t-transparent" />
+                <p className="text-xs text-[var(--text-secondary)]">Loading...</p>
               </div>
             </div>
           ) : (

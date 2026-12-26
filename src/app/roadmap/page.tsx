@@ -11,7 +11,6 @@ import {
   GitBranch,
   Plus,
   RefreshCw,
-  Sparkles,
   Target,
   Trash2,
 } from 'lucide-react';
@@ -22,12 +21,12 @@ import { MilestoneLevel, Priority, RoadmapMilestone } from '@/types/lifepilot';
 
 const LEVEL_OPTIONS: { value: 'all' | MilestoneLevel; label: string }[] = [
   { value: 'all', label: 'All Horizons' },
-  { value: '10_year', label: 'Level 1: 10-Year Vision' },
-  { value: '5_year', label: 'Level 2: 5-Year Milestones' },
-  { value: 'yearly', label: 'Level 3: Yearly Goals' },
-  { value: 'monthly', label: 'Level 4: Monthly Targets' },
-  { value: 'weekly', label: 'Level 5: Weekly Targets' },
-  { value: 'daily', label: 'Level 6: Daily Actions' },
+  { value: '10_year', label: '10-Year Vision' },
+  { value: '5_year', label: '5-Year Milestones' },
+  { value: 'yearly', label: 'Yearly Goals' },
+  { value: 'monthly', label: 'Monthly Targets' },
+  { value: 'weekly', label: 'Weekly Targets' },
+  { value: 'daily', label: 'Daily Actions' },
 ];
 
 export default function RoadmapPage() {
@@ -139,65 +138,64 @@ export default function RoadmapPage() {
     <div className="space-y-6">
       <div className="flex flex-col justify-between gap-4 lg:flex-row lg:items-start">
         <div className="max-w-2xl">
-          <h1 className="text-2xl font-bold tracking-tight sm:text-3xl">
-            {data.roadmap?.title || 'My Future Roadmap'}
+          <h1 className="text-2xl font-bold text-[var(--text-primary)] sm:text-3xl">
+            {data.roadmap?.title || 'My Roadmap'}
           </h1>
-          <p className="mt-1.5 text-sm leading-relaxed text-slate-500 dark:text-zinc-400">
+          <p className="mt-1.5 text-sm leading-relaxed text-[var(--text-secondary)]">
             {data.roadmap?.vision_statement}
           </p>
         </div>
         <div className="flex flex-wrap gap-2">
           <button
             onClick={() => setShowAdd(!showAdd)}
-            className="btn-secondary inline-flex items-center gap-1.5 rounded-xl px-3.5 py-2 text-xs font-semibold"
+            className="btn-secondary inline-flex items-center gap-1.5 px-3.5 py-2 text-xs font-medium"
           >
-            <Plus className="h-4 w-4 text-indigo-400" />
+            <Plus className="h-4 w-4" strokeWidth={1.5} />
             Add Milestone
           </button>
           <button
             onClick={handleRegenerate}
             disabled={regenerating}
-            className="btn-secondary inline-flex items-center gap-1.5 rounded-xl px-3.5 py-2 text-xs font-semibold disabled:opacity-50"
+            className="btn-secondary inline-flex items-center gap-1.5 px-3.5 py-2 text-xs font-medium disabled:opacity-50"
           >
-            <RefreshCw className={`h-4 w-4 ${regenerating ? 'animate-spin' : ''}`} />
-            AI Refresh
+            <RefreshCw
+              strokeWidth={1.5}
+              className={`h-4 w-4 ${regenerating ? 'animate-spin' : ''}`}
+            />
+            Rebuild Plan
           </button>
           <button
             onClick={handleDownloadPDF}
             disabled={downloading}
-            className="btn-primary inline-flex items-center gap-2 rounded-xl px-4 py-2 text-xs font-semibold disabled:opacity-50"
+            className="btn-primary inline-flex items-center gap-2 px-4 py-2 text-xs font-medium disabled:opacity-50"
           >
-            <Download className="h-4 w-4" />
-            {downloading ? 'Generating PDF...' : 'Download My Roadmap'}
+            <Download className="h-4 w-4" strokeWidth={1.5} />
+            {downloading ? 'Exporting...' : 'Download My Roadmap'}
           </button>
         </div>
       </div>
 
-      {/* Mini Sparkline Stat Pills */}
+      {/* Summary Metrics */}
       <div className="grid grid-cols-2 gap-3 lg:grid-cols-4">
         <MiniSparkPill
-          label="Milestones Progress"
+          label="Average Progress"
           value={`${avgProgress}%`}
-          accent="emerald"
-          icon={<Compass className="h-3.5 w-3.5" />}
+          icon={<Compass className="h-4 w-4" strokeWidth={1.5} />}
         />
         <MiniSparkPill
-          label="Active Milestones"
+          label="Milestones"
           value={data.milestones.length}
-          accent="amber"
-          icon={<Target className="h-3.5 w-3.5" />}
+          icon={<Target className="h-4 w-4" strokeWidth={1.5} />}
         />
         <MiniSparkPill
           label="Weekly Focus"
           value={`${data.roadmap?.ai_analysis?.estimated_weekly_hours || 24}h`}
-          accent="violet"
-          icon={<Clock className="h-3.5 w-3.5" />}
+          icon={<Clock className="h-4 w-4" strokeWidth={1.5} />}
         />
         <MiniSparkPill
-          label="Vision Horizon"
+          label="Horizon"
           value={`${data.roadmap?.horizon_years || 10} Years`}
-          accent="cyan"
-          icon={<Sparkles className="h-3.5 w-3.5" />}
+          icon={<GitBranch className="h-4 w-4" strokeWidth={1.5} />}
         />
       </div>
 
@@ -205,7 +203,7 @@ export default function RoadmapPage() {
       {showAdd && (
         <form
           onSubmit={handleAdd}
-          className="glass-card grid grid-cols-1 gap-3 rounded-2xl p-5 sm:grid-cols-2"
+          className="glass-card grid grid-cols-1 gap-3 p-5 sm:grid-cols-2"
         >
           <input
             type="text"
@@ -213,12 +211,12 @@ export default function RoadmapPage() {
             placeholder="Milestone title"
             value={form.title}
             onChange={(e) => setForm({ ...form, title: e.target.value })}
-            className="rounded-xl border border-slate-200/80 bg-transparent px-3.5 py-2 text-sm outline-none focus:border-indigo-500 dark:border-white/10"
+            className="rounded-lg border border-[var(--border-subtle)] bg-transparent px-3.5 py-2 text-sm outline-none focus:border-[#2563EB]"
           />
           <select
             value={form.level}
             onChange={(e) => setForm({ ...form, level: e.target.value as MilestoneLevel })}
-            className="rounded-xl border border-slate-200/80 bg-[var(--bg-elevated)] px-3.5 py-2 text-sm outline-none dark:border-white/10"
+            className="rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-surface)] px-3.5 py-2 text-sm outline-none"
           >
             {LEVEL_OPTIONS.filter((l) => l.value !== 'all').map((l) => (
               <option key={l.value} value={l.value}>
@@ -230,52 +228,52 @@ export default function RoadmapPage() {
             type="date"
             value={form.start_date}
             onChange={(e) => setForm({ ...form, start_date: e.target.value })}
-            className="rounded-xl border border-slate-200/80 bg-transparent px-3.5 py-2 text-sm outline-none dark:border-white/10"
+            className="rounded-lg border border-[var(--border-subtle)] bg-transparent px-3.5 py-2 text-sm outline-none"
           />
           <input
             type="date"
             value={form.deadline}
             onChange={(e) => setForm({ ...form, deadline: e.target.value })}
-            className="rounded-xl border border-slate-200/80 bg-transparent px-3.5 py-2 text-sm outline-none dark:border-white/10"
+            className="rounded-lg border border-[var(--border-subtle)] bg-transparent px-3.5 py-2 text-sm outline-none"
           />
           <input
             type="text"
             placeholder="Required skills (comma-separated, e.g. Python, PyTorch)"
             value={form.required_skills}
             onChange={(e) => setForm({ ...form, required_skills: e.target.value })}
-            className="rounded-xl border border-slate-200/80 bg-transparent px-3.5 py-2 text-sm outline-none dark:border-white/10 sm:col-span-2"
+            className="rounded-lg border border-[var(--border-subtle)] bg-transparent px-3.5 py-2 text-sm outline-none sm:col-span-2"
           />
           <textarea
             placeholder="Description"
             value={form.description}
             onChange={(e) => setForm({ ...form, description: e.target.value })}
-            className="rounded-xl border border-slate-200/80 bg-transparent px-3.5 py-2 text-sm outline-none dark:border-white/10 sm:col-span-2"
+            className="rounded-lg border border-[var(--border-subtle)] bg-transparent px-3.5 py-2 text-sm outline-none sm:col-span-2"
           />
           <div className="flex justify-end gap-2 sm:col-span-2">
             <button
               type="button"
               onClick={() => setShowAdd(false)}
-              className="rounded-xl px-4 py-2 text-xs font-medium text-slate-500"
+              className="btn-secondary px-4 py-2 text-xs font-medium"
             >
               Cancel
             </button>
-            <button type="submit" className="btn-primary rounded-xl px-4 py-2 text-xs font-semibold">
+            <button type="submit" className="btn-primary px-4 py-2 text-xs font-medium">
               Save Milestone
             </button>
           </div>
         </form>
       )}
 
-      {/* Horizon Filter Pills */}
+      {/* Horizon Filter Tabs */}
       <div className="flex flex-wrap gap-2">
         {LEVEL_OPTIONS.map((opt) => (
           <button
             key={opt.value}
             onClick={() => setFilter(opt.value)}
-            className={`rounded-full px-3.5 py-1.5 text-xs font-semibold transition ${
+            className={`rounded-lg px-3.5 py-1.5 text-xs font-medium transition-colors duration-150 ease-out ${
               filter === opt.value
                 ? 'pill-active'
-                : 'btn-secondary text-slate-600 dark:text-zinc-300'
+                : 'btn-secondary text-[var(--text-secondary)]'
             }`}
           >
             {opt.label}
@@ -284,32 +282,30 @@ export default function RoadmapPage() {
       </div>
 
       {/* Expandable Vertical Timeline */}
-      <div className="relative space-y-4 pl-6 before:absolute before:left-2.5 before:top-3 before:bottom-3 before:w-[2px] before:bg-indigo-500/25">
+      <div className="relative space-y-4 pl-6 before:absolute before:left-2.5 before:top-3 before:bottom-3 before:w-px before:bg-[var(--border-subtle)]">
         {filtered.map((ms) => {
           const isExpanded = expandedId === ms.id;
           return (
-            <div key={ms.id} className="glass-card relative rounded-2xl p-5">
-              <span className="absolute -left-[22px] top-6 flex h-4 w-4 items-center justify-center rounded-full border-2 border-indigo-400 bg-[var(--bg-canvas)]">
-                <span className="h-1.5 w-1.5 rounded-full bg-indigo-400" />
-              </span>
+            <div key={ms.id} className="glass-card relative p-5">
+              <span className="absolute -left-[22px] top-6 flex h-3.5 w-3.5 items-center justify-center rounded-full border-2 border-[#2563EB] bg-[var(--bg-canvas)]" />
 
               <div className="flex flex-col justify-between gap-3 sm:flex-row sm:items-start">
                 <div className="min-w-0 flex-1">
                   <div className="flex flex-wrap items-center gap-2">
-                    <span className="rounded-full bg-indigo-500/15 px-2.5 py-0.5 text-[10px] font-bold uppercase tracking-wider text-indigo-400">
+                    <span className="rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-subtle)] px-2 py-0.5 text-[11px] font-medium uppercase text-[var(--text-primary)]">
                       {ms.level.replace('_', ' ')}
                     </span>
-                    <span className="rounded-full bg-rose-500/12 px-2.5 py-0.5 text-[10px] font-bold uppercase text-rose-400">
+                    <span className="rounded-lg border border-[var(--border-subtle)] px-2 py-0.5 text-[11px] font-medium uppercase text-[var(--text-secondary)]">
                       {ms.priority}
                     </span>
-                    <span className="text-xs text-slate-500 dark:text-zinc-400">
-                      {ms.start_date} → {ms.deadline}
+                    <span className="text-xs text-[var(--text-secondary)]">
+                      {ms.start_date} — {ms.deadline}
                     </span>
                   </div>
-                  <h3 className="mt-2 text-base font-semibold tracking-tight">
+                  <h3 className="mt-2.5 text-base font-semibold text-[var(--text-primary)]">
                     {ms.title}
                   </h3>
-                  <p className="mt-1 text-xs leading-relaxed text-slate-500 dark:text-zinc-400">
+                  <p className="mt-1 text-xs leading-relaxed text-[var(--text-secondary)]">
                     {ms.description}
                   </p>
                 </div>
@@ -324,7 +320,7 @@ export default function RoadmapPage() {
                           e.target.value === 'completed' ? 100 : ms.progress_percent,
                       })
                     }
-                    className="rounded-lg border border-slate-200/80 bg-[var(--bg-elevated)] px-2.5 py-1 text-xs font-medium outline-none dark:border-white/10"
+                    className="rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-surface)] px-2.5 py-1 text-xs font-medium outline-none"
                   >
                     <option value="pending">Pending</option>
                     <option value="in_progress">In Progress</option>
@@ -332,41 +328,39 @@ export default function RoadmapPage() {
                   </select>
                   <button
                     onClick={() => setExpandedId(isExpanded ? null : ms.id)}
-                    className="btn-secondary inline-flex items-center gap-1 rounded-lg px-2.5 py-1 text-xs font-medium"
+                    className="btn-secondary inline-flex items-center gap-1 px-2.5 py-1 text-xs font-medium"
                   >
-                    {isExpanded ? 'Collapse' : 'Details'}
+                    {isExpanded ? 'Hide' : 'Details'}
                     {isExpanded ? (
-                      <ChevronUp className="h-3.5 w-3.5" />
+                      <ChevronUp className="h-3.5 w-3.5" strokeWidth={1.5} />
                     ) : (
-                      <ChevronDown className="h-3.5 w-3.5" />
+                      <ChevronDown className="h-3.5 w-3.5" strokeWidth={1.5} />
                     )}
                   </button>
                   <button
                     onClick={() => deleteMilestone(ms.id)}
-                    className="rounded-lg p-1.5 text-slate-400 hover:bg-rose-500/15 hover:text-rose-400"
+                    className="rounded-lg p-1.5 text-[var(--text-secondary)] transition-colors duration-150 ease-out hover:bg-[var(--bg-subtle)] hover:text-red-500"
                     title="Delete milestone"
                   >
-                    <Trash2 className="h-4 w-4" />
+                    <Trash2 className="h-4 w-4" strokeWidth={1.5} />
                   </button>
                 </div>
               </div>
 
               <div className="mt-4 flex items-center gap-3">
                 <div className="flex-1">
-                  <GlowProgressBar percent={ms.progress_percent} color="cosmic" />
+                  <GlowProgressBar percent={ms.progress_percent} />
                 </div>
-                <span className="w-10 text-right text-xs font-bold tabular-nums text-indigo-400">
+                <span className="w-10 text-right text-xs font-semibold tabular-nums text-[var(--text-secondary)]">
                   {ms.progress_percent}%
                 </span>
               </div>
 
-              {/* Expandable Details Panel */}
               {isExpanded && (
-                <div className="mt-5 grid grid-cols-1 gap-4 border-t border-slate-200/70 pt-4 dark:border-white/[0.08] md:grid-cols-2">
-                  {/* Required Skills & Dependencies */}
+                <div className="mt-5 grid grid-cols-1 gap-5 border-t border-[var(--border-subtle)] pt-4 md:grid-cols-2">
                   <div className="space-y-3">
                     <div>
-                      <div className="text-[11px] font-semibold uppercase tracking-wider text-slate-400">
+                      <div className="text-[11px] font-medium uppercase tracking-wider text-[var(--text-secondary)]">
                         Required Skills
                       </div>
                       <div className="mt-1.5 flex flex-wrap gap-1.5">
@@ -376,7 +370,7 @@ export default function RoadmapPage() {
                         ).map((sk) => (
                           <span
                             key={sk}
-                            className="rounded-full border border-cyan-400/25 bg-cyan-500/10 px-2.5 py-0.5 text-[11px] text-cyan-400"
+                            className="rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-subtle)] px-2.5 py-0.5 text-[11px] text-[var(--text-primary)]"
                           >
                             {sk}
                           </span>
@@ -385,26 +379,21 @@ export default function RoadmapPage() {
                     </div>
 
                     <div>
-                      <div className="text-[11px] font-semibold uppercase tracking-wider text-slate-400">
+                      <div className="text-[11px] font-medium uppercase tracking-wider text-[var(--text-secondary)]">
                         Dependencies
                       </div>
-                      <div className="mt-1 text-xs text-slate-500 dark:text-zinc-400">
-                        {ms.dependencies && ms.dependencies.length > 0 ? (
-                          <span className="inline-flex items-center gap-1">
-                            <GitBranch className="h-3.5 w-3.5 text-amber-400" />
-                            Depends on: {ms.dependencies.join(', ')}
-                          </span>
-                        ) : (
-                          'No blocking dependencies'
-                        )}
+                      <div className="mt-1 text-xs text-[var(--text-secondary)]">
+                        {ms.dependencies && ms.dependencies.length > 0
+                          ? `Depends on: ${ms.dependencies.join(', ')}`
+                          : 'No blocking dependencies'}
                       </div>
                     </div>
 
                     <div>
-                      <div className="text-[11px] font-semibold uppercase tracking-wider text-slate-400">
-                        AI Recommendations
+                      <div className="text-[11px] font-medium uppercase tracking-wider text-[var(--text-secondary)]">
+                        Recommendations
                       </div>
-                      <ul className="mt-1 space-y-1 text-xs text-slate-500 dark:text-zinc-400">
+                      <ul className="mt-1 space-y-1 text-xs text-[var(--text-secondary)]">
                         {(ms.ai_recommendations && ms.ai_recommendations.length > 0
                           ? ms.ai_recommendations
                           : ['Break into weekly measurable deliverables.']
@@ -415,10 +404,9 @@ export default function RoadmapPage() {
                     </div>
                   </div>
 
-                  {/* Subtasks & Notes */}
                   <div className="space-y-3">
                     <div>
-                      <div className="text-[11px] font-semibold uppercase tracking-wider text-slate-400">
+                      <div className="text-[11px] font-medium uppercase tracking-wider text-[var(--text-secondary)]">
                         Subtasks
                       </div>
                       <div className="mt-1.5 space-y-1.5">
@@ -426,16 +414,16 @@ export default function RoadmapPage() {
                           <button
                             key={st.id}
                             onClick={() => toggleSubtask(ms, st.id)}
-                            className="flex w-full items-center gap-2 rounded-lg border border-slate-200/70 px-2.5 py-1.5 text-left text-xs dark:border-white/[0.06]"
+                            className="flex w-full items-center gap-2 rounded-lg border border-[var(--border-subtle)] px-2.5 py-1.5 text-left text-xs"
                           >
                             <span
-                              className={`flex h-4 w-4 shrink-0 items-center justify-center rounded border ${
+                              className={`flex h-4 w-4 shrink-0 items-center justify-center rounded-[4px] border ${
                                 st.completed
-                                  ? 'border-emerald-500 bg-emerald-500 text-white'
-                                  : 'border-slate-400'
+                                  ? 'border-[#2563EB] bg-[#2563EB] text-white'
+                                  : 'border-[var(--border-strong)]'
                               }`}
                             >
-                              {st.completed && <Check className="h-3 w-3" />}
+                              {st.completed && <Check className="h-3 w-3" strokeWidth={2} />}
                             </span>
                             <span className={st.completed ? 'line-through opacity-60' : ''}>
                               {st.title}
@@ -448,12 +436,12 @@ export default function RoadmapPage() {
                             value={newSubtaskTitle}
                             onChange={(e) => setNewSubtaskTitle(e.target.value)}
                             placeholder="Add subtask..."
-                            className="flex-1 rounded-lg border border-slate-200/80 bg-transparent px-2.5 py-1 text-xs outline-none dark:border-white/10"
+                            className="flex-1 rounded-lg border border-[var(--border-subtle)] bg-transparent px-2.5 py-1 text-xs outline-none focus:border-[#2563EB]"
                           />
                           <button
                             type="button"
                             onClick={() => addSubtask(ms)}
-                            className="btn-secondary rounded-lg px-2.5 py-1 text-xs font-semibold"
+                            className="btn-secondary px-2.5 py-1 text-xs font-medium"
                           >
                             Add
                           </button>
@@ -462,17 +450,15 @@ export default function RoadmapPage() {
                     </div>
 
                     <div>
-                      <div className="text-[11px] font-semibold uppercase tracking-wider text-slate-400">
+                      <div className="text-[11px] font-medium uppercase tracking-wider text-[var(--text-secondary)]">
                         Notes
                       </div>
                       <textarea
                         rows={2}
                         defaultValue={ms.notes || ''}
-                        onBlur={(e) =>
-                          updateMilestone(ms.id, { notes: e.target.value })
-                        }
-                        placeholder="Add strategic notes for this milestone..."
-                        className="mt-1 w-full rounded-lg border border-slate-200/80 bg-transparent p-2 text-xs outline-none focus:border-indigo-500 dark:border-white/10"
+                        onBlur={(e) => updateMilestone(ms.id, { notes: e.target.value })}
+                        placeholder="Add notes for this milestone..."
+                        className="mt-1 w-full rounded-lg border border-[var(--border-subtle)] bg-transparent p-2 text-xs outline-none focus:border-[#2563EB]"
                       />
                     </div>
                   </div>

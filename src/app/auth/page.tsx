@@ -69,15 +69,15 @@ export default function AuthPage() {
 
   return (
     <div className="flex min-h-screen items-center justify-center bg-[var(--bg-canvas)] p-4">
-      <div className="w-full max-w-md rounded-2xl border border-slate-200/80 bg-[var(--bg-surface)] p-6 shadow-2xl dark:border-white/10 sm:p-8">
+      <div className="glass-card w-full max-w-md p-6 sm:p-8">
         <div className="mb-6 flex items-center gap-3">
-          <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-gradient-to-br from-indigo-500 to-violet-600 text-white">
-            <Compass className="h-5 w-5" />
+          <div className="flex h-9 w-9 items-center justify-center rounded-lg bg-[#2563EB] text-white">
+            <Compass className="h-5 w-5" strokeWidth={1.5} />
           </div>
           <div>
-            <h1 className="text-lg font-semibold">LifePilot AI</h1>
-            <p className="text-xs text-slate-500 dark:text-zinc-400">
-              Plan Your Future. Execute Today. Achieve More.
+            <h1 className="text-lg font-semibold">LifePilot</h1>
+            <p className="text-xs text-[var(--text-secondary)]">
+              Personal planning workspace
             </p>
           </div>
         </div>
@@ -177,23 +177,23 @@ export default function AuthPage() {
           <button
             type="submit"
             disabled={loading}
-            className="flex w-full items-center justify-center gap-2 rounded-xl bg-indigo-600 py-2.5 text-sm font-semibold text-white transition hover:bg-indigo-500 disabled:opacity-60"
+            className="btn-primary flex w-full items-center justify-center gap-2 py-2.5 text-sm font-medium disabled:opacity-60"
           >
             {loading
-              ? 'Authenticating...'
+              ? 'Signing in...'
               : mode === 'signin'
-              ? 'Sign In with Supabase'
+              ? 'Sign In'
               : 'Create Account'}
-            <ArrowRight className="h-4 w-4" />
+            <ArrowRight className="h-4 w-4" strokeWidth={1.5} />
           </button>
         </form>
 
-        <div className="mt-6 border-t border-slate-200/80 pt-4 text-center dark:border-white/10">
+        <div className="mt-6 border-t border-[var(--border-subtle)] pt-4 text-center">
           <Link
             href="/"
-            className="text-xs font-medium text-indigo-600 hover:underline dark:text-indigo-400"
+            className="text-xs font-medium text-[#2563EB] hover:underline"
           >
-            Continue in Local Workspace →
+            Continue in Local Workspace
           </Link>
         </div>
       </div>

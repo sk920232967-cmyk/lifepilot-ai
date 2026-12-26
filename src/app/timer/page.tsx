@@ -61,13 +61,20 @@ function TimerContent() {
     });
 
     await sendBrowserNotification(
-      'Focus Session Complete!',
+      'Focus session complete',
       task
-        ? `Great work on "${task.title}" (${mins} min).`
-        : `${mins}-minute ${mode.replace('_', ' ')} session completed!`,
+        ? `Completed ${mins} min on "${task.title}".`
+        : `Completed ${mins}-minute ${mode.replace('_', ' ')} session.`,
       '/timer'
     );
-  }, [customMinutes, data?.daily_tasks, logFocusSession, mode, selectedTaskId, sendBrowserNotification]);
+  }, [
+    customMinutes,
+    data?.daily_tasks,
+    logFocusSession,
+    mode,
+    selectedTaskId,
+    sendBrowserNotification,
+  ]);
 
   useEffect(() => {
     if (!running || paused) return;
@@ -134,16 +141,14 @@ function TimerContent() {
   return (
     <div className="space-y-6">
       <div>
-        <h1 className="text-2xl font-semibold tracking-tight">Focus Timer</h1>
-        <p className="mt-1 text-sm text-slate-500 dark:text-zinc-400">
-          Deep-work Pomodoro & custom timer linked directly to your tasks.
+        <h1 className="text-2xl font-bold">Focus Mode</h1>
+        <p className="mt-1 text-sm text-[var(--text-secondary)]">
+          Timed work sessions linked directly to your tasks.
         </p>
       </div>
 
       <div className="grid grid-cols-1 gap-6 lg:grid-cols-3">
-        {/* Timer Card */}
-        <div className="glass-card flex flex-col items-center rounded-2xl p-6 lg:col-span-2">
-          {/* Mode Switcher */}
+        <div className="glass-card flex flex-col items-center p-6 lg:col-span-2">
           <div className="flex flex-wrap justify-center gap-2">
             {(
               [
@@ -156,10 +161,10 @@ function TimerContent() {
               <button
                 key={m.id}
                 onClick={() => switchMode(m.id)}
-                className={`rounded-full px-4 py-1.5 text-xs font-semibold transition ${
+                className={`rounded-lg px-3.5 py-1.5 text-xs font-medium transition-colors duration-150 ease-out ${
                   mode === m.id
                     ? 'pill-active'
-                    : 'btn-secondary text-slate-600 dark:text-zinc-300'
+                    : 'btn-secondary text-[var(--text-secondary)]'
                 }`}
               >
                 {m.label}
@@ -180,98 +185,88 @@ function TimerContent() {
                   setCustomMinutes(val);
                   setSecondsLeft(val * 60);
                 }}
-                className="w-20 rounded-lg border border-slate-200 bg-transparent px-2.5 py-1 text-center outline-none dark:border-white/10"
+                className="w-20 rounded-lg border border-[var(--border-subtle)] bg-transparent px-2.5 py-1 text-center outline-none"
               />
             </div>
           )}
 
-          {/* Animated SVG Circular Timer */}
+          {/* Crisp Circular Timer */}
           <div className="relative my-8 flex items-center justify-center">
             <svg className="h-64 w-64 -rotate-90 transform" viewBox="0 0 260 260">
               <circle
                 cx="130"
                 cy="130"
                 r={radius}
-                stroke="currentColor"
-                strokeWidth="10"
+                stroke="var(--border-subtle)"
+                strokeWidth="8"
                 fill="transparent"
-                className="text-slate-200 dark:text-zinc-800"
               />
               <circle
                 cx="130"
                 cy="130"
                 r={radius}
-                stroke="url(#timerGrad)"
-                strokeWidth="10"
+                stroke="#2563EB"
+                strokeWidth="8"
                 strokeLinecap="round"
                 fill="transparent"
                 strokeDasharray={circumference}
                 strokeDashoffset={strokeDashoffset}
-                className="transition-all duration-300"
+                className="transition-[stroke-dashoffset] duration-150 ease-out"
               />
-              <defs>
-                <linearGradient id="timerGrad" x1="0%" y1="0%" x2="100%" y2="0%">
-                  <stop offset="0%" stopColor="#22d3ee" />
-                  <stop offset="50%" stopColor="#6366f1" />
-                  <stop offset="100%" stopColor="#a78bfa" />
-                </linearGradient>
-              </defs>
             </svg>
             <div className="absolute flex flex-col items-center">
-              <span className="font-mono text-5xl font-bold tracking-tight">
+              <span className="font-mono text-5xl font-bold tracking-tight tabular-nums">
                 {minsDisplay}:{secsDisplay}
               </span>
-              <span className="mt-2 max-w-[180px] truncate text-xs text-slate-500 dark:text-zinc-400">
-                {currentTask ? currentTask.title : 'No task attached'}
+              <span className="mt-2 max-w-[180px] truncate text-xs text-[var(--text-secondary)]">
+                {currentTask ? currentTask.title : 'No task selected'}
               </span>
             </div>
           </div>
 
-          {/* Controls */}
           <div className="flex flex-wrap items-center justify-center gap-3">
             {!running ? (
               <button
                 onClick={handleStart}
-                className="inline-flex items-center gap-2 rounded-xl bg-indigo-600 px-6 py-2.5 text-sm font-semibold text-white transition hover:bg-indigo-500"
+                className="btn-primary inline-flex items-center gap-2 px-6 py-2.5 text-sm font-medium"
               >
-                <Play className="h-4 w-4" />
+                <Play className="h-4 w-4" strokeWidth={1.5} />
                 Start
               </button>
             ) : paused ? (
               <button
                 onClick={handleResume}
-                className="inline-flex items-center gap-2 rounded-xl bg-emerald-600 px-6 py-2.5 text-sm font-semibold text-white transition hover:bg-emerald-500"
+                className="btn-primary inline-flex items-center gap-2 px-6 py-2.5 text-sm font-medium"
               >
-                <Play className="h-4 w-4" />
+                <Play className="h-4 w-4" strokeWidth={1.5} />
                 Resume
               </button>
             ) : (
               <button
                 onClick={handlePause}
-                className="inline-flex items-center gap-2 rounded-xl bg-amber-500 px-6 py-2.5 text-sm font-semibold text-white transition hover:bg-amber-400"
+                className="btn-secondary inline-flex items-center gap-2 px-6 py-2.5 text-sm font-medium"
               >
-                <Pause className="h-4 w-4" />
+                <Pause className="h-4 w-4" strokeWidth={1.5} />
                 Pause
               </button>
             )}
             <button
               onClick={handleReset}
-              className="inline-flex items-center gap-2 rounded-xl border border-slate-200 px-5 py-2.5 text-sm font-semibold transition hover:bg-slate-100 dark:border-white/10 dark:hover:bg-zinc-800"
+              className="btn-secondary inline-flex items-center gap-2 px-5 py-2.5 text-sm font-medium"
             >
-              <RotateCcw className="h-4 w-4" />
+              <RotateCcw className="h-4 w-4" strokeWidth={1.5} />
               Reset
             </button>
           </div>
 
-          {/* Task Selector */}
           <div className="mt-6 w-full max-w-md">
-            <label className="mb-1.5 block text-xs font-medium text-slate-500 dark:text-zinc-400">
-              Associate with a Daily Task
+            <label className="mb-1.5 block text-xs font-medium text-[var(--text-secondary)]">
+              Link to a Daily Task
             </label>
             <select
               value={selectedTaskId}
               onChange={(e) => setSelectedTaskId(e.target.value)}
-              className="w-full rounded-xl border border-slate-200 bg-[var(--bg-surface)] px-3 py-2 text-sm outline-none dark:border-white/10"
+              className="w-full rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-surface)] px-3 py-2 text-sm outline-none"
             >
               <option value="">General Focus Session</option>
               {data.daily_tasks
@@ -285,38 +280,40 @@ function TimerContent() {
           </div>
         </div>
 
-        {/* Stats & Session Log */}
         <div className="space-y-4">
-          <div className="glass-card rounded-2xl p-5">
-            <div className="flex items-center justify-between text-xs text-slate-500 dark:text-zinc-400">
+          <div className="glass-card p-5">
+            <div className="flex items-center justify-between text-xs text-[var(--text-secondary)]">
               <span>Completed Sessions</span>
-              <Timer className="h-4 w-4 text-indigo-500" />
+              <Timer className="h-4 w-4" strokeWidth={1.5} />
             </div>
-            <div className="mt-2 text-3xl font-bold">
+            <div className="mt-2 text-3xl font-bold tabular-nums">
               {data.focus_sessions.length}
             </div>
-            <p className="mt-1 text-xs text-slate-500 dark:text-zinc-400">
-              Total Focus Time: {(totalFocusMins / 60).toFixed(1)} hours ({totalFocusMins} min)
+            <p className="mt-1 text-xs text-[var(--text-secondary)]">
+              Total: {(totalFocusMins / 60).toFixed(1)} hours ({totalFocusMins} min)
             </p>
           </div>
 
-          <div className="glass-card rounded-2xl p-5">
-            <h2 className="text-sm font-semibold">Recent Focus Sessions</h2>
+          <div className="glass-card p-5">
+            <h2 className="text-sm font-semibold">Recent Sessions</h2>
             <div className="mt-3 space-y-2.5">
               {data.focus_sessions.slice(0, 6).map((s) => (
                 <div
                   key={s.id}
-                  className="flex items-center justify-between rounded-xl border border-slate-200/70 p-2.5 text-xs dark:border-white/10"
+                  className="flex items-center justify-between rounded-lg border border-[var(--border-subtle)] p-2.5 text-xs"
                 >
                   <div className="min-w-0">
                     <div className="truncate font-medium">
                       {s.task_title || 'General Focus'}
                     </div>
-                    <div className="text-[11px] uppercase text-slate-400">
+                    <div className="text-[11px] uppercase text-[var(--text-secondary)]">
                       {s.mode.replace('_', ' ')} • {s.duration_minutes}m
                     </div>
                   </div>
-                  <CheckCircle2 className="h-4 w-4 shrink-0 text-emerald-500" />
+                  <CheckCircle2
+                    className="h-4 w-4 shrink-0 text-[#2563EB]"
+                    strokeWidth={1.5}
+                  />
                 </div>
               ))}
             </div>
@@ -329,7 +326,7 @@ function TimerContent() {
 
 export default function TimerPage() {
   return (
-    <Suspense fallback={<div className="p-6 text-sm">Loading Focus Timer...</div>}>
+    <Suspense fallback={<div className="p-6 text-sm">Loading Focus Mode...</div>}>
       <TimerContent />
     </Suspense>
   );

@@ -140,10 +140,10 @@ export default function SettingsPage() {
                 key={t}
                 type="button"
                 onClick={() => setTheme(t)}
-                className={`rounded-lg px-3 py-1 text-xs font-semibold capitalize ${
+                className={`rounded-lg px-3 py-1 text-xs font-medium capitalize ${
                   data.profile.theme_preference === t
-                    ? 'bg-indigo-600 text-white'
-                    : 'border border-slate-200 dark:border-white/10'
+                    ? 'pill-active'
+                    : 'btn-secondary'
                 }`}
               >
                 {t}
@@ -152,9 +152,9 @@ export default function SettingsPage() {
           </div>
           <button
             type="submit"
-            className="inline-flex items-center gap-1.5 rounded-xl bg-indigo-600 px-4 py-2 text-xs font-semibold text-white hover:bg-indigo-500"
+            className="btn-primary inline-flex items-center gap-1.5 px-4 py-2 text-xs font-medium"
           >
-            <Save className="h-3.5 w-3.5" />
+            <Save className="h-3.5 w-3.5" strokeWidth={1.5} />
             Save Profile
           </button>
         </div>
@@ -196,7 +196,7 @@ export default function SettingsPage() {
         </div>
         <button
           type="submit"
-          className="rounded-xl bg-indigo-600 px-4 py-2 text-xs font-semibold text-white hover:bg-indigo-500"
+          className="btn-primary px-4 py-2 text-xs font-medium"
         >
           Save Server-Side Key
         </button>
@@ -219,16 +219,16 @@ export default function SettingsPage() {
           {!auth?.isSupabaseAuthenticated && (
             <Link
               href="/auth"
-              className="rounded-xl bg-indigo-600 px-4 py-2 text-xs font-semibold text-white"
+              className="btn-primary px-4 py-2 text-xs font-medium"
             >
               Sign In / Sign Up
             </Link>
           )}
           <button
             onClick={handleResetWorkspace}
-            className="inline-flex items-center gap-1.5 rounded-xl border border-rose-500/30 px-3.5 py-2 text-xs font-semibold text-rose-500 hover:bg-rose-500/10"
+            className="inline-flex items-center gap-1.5 rounded-lg border border-red-500/30 px-3.5 py-2 text-xs font-medium text-red-500 hover:bg-red-500/10"
           >
-            <Trash2 className="h-3.5 w-3.5" />
+            <Trash2 className="h-3.5 w-3.5" strokeWidth={1.5} />
             Reset Data
           </button>
         </div>

@@ -40,9 +40,9 @@ export default function LongTermVisionPage() {
         </div>
         <button
           onClick={() => setShowAdd(!showAdd)}
-          className="btn-primary inline-flex items-center gap-1.5 rounded-xl px-4 py-2 text-xs font-semibold"
+          className="btn-primary inline-flex items-center gap-1.5 px-4 py-2 text-xs font-medium"
         >
-          <Plus className="h-4 w-4" />
+          <Plus className="h-4 w-4" strokeWidth={1.5} />
           Add Life Goal
         </button>
       </div>
@@ -117,12 +117,12 @@ export default function LongTermVisionPage() {
           <div key={g.id} className="glass-card-hover rounded-2xl p-5">
             <div className="flex items-start justify-between gap-3">
               <div>
-                <div className="flex items-center gap-2 text-[11px] font-semibold uppercase tracking-wider text-indigo-400">
-                  <Target className="h-3.5 w-3.5" />
-                  <span>{g.category}</span>
-                  <span>•</span>
-                  <span>{g.horizon === 'long_term' ? 'Long-Term' : 'Short-Term'}</span>
-                </div>
+              <div className="flex items-center gap-2 text-xs font-medium uppercase tracking-wider text-[var(--text-secondary)]">
+                <Target className="h-3.5 w-3.5" strokeWidth={1.5} />
+                <span>{g.category}</span>
+                <span>•</span>
+                <span>{g.horizon === 'long_term' ? 'Long-Term' : 'Short-Term'}</span>
+              </div>
                 <h3 className="mt-1.5 text-base font-semibold">{g.title}</h3>
                 <p className="mt-1 text-xs text-slate-500 dark:text-zinc-400">
                   {g.description}
@@ -138,12 +138,12 @@ export default function LongTermVisionPage() {
 
             <div className="mt-4 flex items-center justify-between text-xs text-slate-500 dark:text-zinc-400">
               <span>Target: {g.target_date || '2036-12-31'}</span>
-              <span className="font-bold tabular-nums text-indigo-400">
+              <span className="font-semibold tabular-nums text-[var(--text-primary)]">
                 {g.progress_percent}%
               </span>
             </div>
             <div className="mt-2">
-              <GlowProgressBar percent={g.progress_percent} color="cosmic" />
+              <GlowProgressBar percent={g.progress_percent} />
             </div>
             <div className="mt-3 flex items-center justify-between gap-2">
               <input
@@ -157,7 +157,7 @@ export default function LongTermVisionPage() {
                     status: Number(e.target.value) >= 100 ? 'completed' : 'active',
                   })
                 }
-                className="w-full accent-indigo-500"
+                className="w-full accent-[#2563EB]"
               />
             </div>
           </div>

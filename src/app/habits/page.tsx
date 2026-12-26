@@ -93,7 +93,7 @@ export default function HabitTrackerPage() {
                 <tr key={habit.id}>
                   <td className="py-3.5 pr-4">
                     <div className="flex items-center gap-2 font-medium">
-                      <Flame className="h-4 w-4 text-amber-400" />
+                      <Flame className="h-4 w-4 text-[var(--text-secondary)]" strokeWidth={1.5} />
                       <span>{habit.title}</span>
                     </div>
                     <div className="mt-0.5 text-[11px] text-slate-500 dark:text-zinc-400">
@@ -106,18 +106,18 @@ export default function HabitTrackerPage() {
                       <td key={d.date} className="py-3.5 text-center">
                         <button
                           onClick={() => toggleHabitDate(habit.id, d.date)}
-                          className={`mx-auto flex h-7 w-7 items-center justify-center rounded-lg border transition ${
+                          className={`mx-auto flex h-7 w-7 items-center justify-center rounded-lg border transition-colors duration-150 ease-out ${
                             done
-                              ? 'border-emerald-500 bg-emerald-500 text-white'
-                              : 'border-slate-300 hover:border-indigo-400 dark:border-white/15'
+                              ? 'border-[#2563EB] bg-[#2563EB] text-white'
+                              : 'border-[var(--border-subtle)] hover:border-[var(--border-strong)]'
                           }`}
                         >
-                          {done && <Check className="h-4 w-4" />}
+                          {done && <Check className="h-4 w-4" strokeWidth={2} />}
                         </button>
                       </td>
                     );
                   })}
-                  <td className="py-3.5 text-right text-xs font-bold tabular-nums text-emerald-400">
+                  <td className="py-3.5 text-right text-xs font-semibold tabular-nums text-[var(--text-primary)]">
                     {pct}%
                   </td>
                   <td className="py-3.5 text-right">

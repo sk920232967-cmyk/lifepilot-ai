@@ -17,7 +17,7 @@ export default function ProfilePage() {
     <div className="max-w-3xl space-y-6">
       <div className="glass-card flex flex-col items-start justify-between gap-4 rounded-2xl p-6 sm:flex-row sm:items-center">
         <div className="flex items-center gap-4">
-          <div className="flex h-14 w-14 items-center justify-center rounded-2xl bg-indigo-500/20 text-xl font-bold text-indigo-400">
+          <div className="flex h-12 w-12 items-center justify-center rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-subtle)] text-lg font-bold text-[var(--text-primary)]">
             {data.profile.full_name.slice(0, 1).toUpperCase()}
           </div>
           <div>
@@ -60,8 +60,8 @@ export default function ProfilePage() {
 
       <div className="glass-card space-y-3 rounded-2xl p-6">
         <h2 className="flex items-center gap-2 text-base font-semibold">
-          <Compass className="h-4 w-4 text-indigo-400" />
-          2036 Master Vision
+          <Compass className="h-4 w-4 text-[var(--text-secondary)]" strokeWidth={1.5} />
+          2036 Vision
         </h2>
         <p className="text-sm leading-relaxed text-slate-600 dark:text-zinc-300">
           {data.roadmap?.vision_statement}

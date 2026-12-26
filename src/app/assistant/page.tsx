@@ -2,15 +2,7 @@
 
 import React, { Suspense, useEffect, useRef, useState } from 'react';
 import { useRouter, useSearchParams } from 'next/navigation';
-import {
-  Bot,
-  Compass,
-  Loader2,
-  Send,
-  Sparkles,
-  Target,
-  User,
-} from 'lucide-react';
+import { Bot, Compass, Loader2, Send, Target, User } from 'lucide-react';
 import { useLifePilot } from '@/context/LifePilotContext';
 
 const EXAMPLE_PROMPT =
@@ -31,7 +23,7 @@ const MENTOR_MODES = [
   },
   {
     label: 'Smart Task Suggestions',
-    prompt: 'Suggest 3 high-leverage daily tasks I should focus on this week.',
+    prompt: 'Suggest 3 high-impact daily tasks I should focus on this week.',
   },
   {
     label: 'Weekly Planning',
@@ -91,7 +83,7 @@ function AssistantContent() {
         body: JSON.stringify({ message: content }),
       });
       const json = await res.json();
-      if (!res.ok) throw new Error(json.error || 'Failed to get AI response');
+      if (!res.ok) throw new Error(json.error || 'Failed to get response');
       setDataDirect(json.data);
     } catch (err) {
       setError(err instanceof Error ? err.message : 'Something went wrong');
@@ -125,30 +117,30 @@ function AssistantContent() {
   return (
     <div className="grid grid-cols-1 gap-6 lg:grid-cols-3">
       {/* Chat Column */}
-      <div className="glass-card flex h-[calc(100vh-9rem)] flex-col rounded-2xl lg:col-span-2">
-        <div className="flex items-center justify-between border-b border-slate-200/80 px-5 py-4 dark:border-white/10">
+      <div className="glass-card flex h-[calc(100vh-9rem)] flex-col lg:col-span-2">
+        <div className="flex items-center justify-between border-b border-[var(--border-subtle)] px-5 py-4">
           <div className="flex items-center gap-3">
-            <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-indigo-500/15 text-indigo-500">
-              <Bot className="h-5 w-5" />
+            <div className="flex h-8 w-8 items-center justify-center rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-subtle)] text-[var(--text-primary)]">
+              <Bot className="h-4 w-4" strokeWidth={1.5} />
             </div>
             <div>
               <h1 className="text-base font-semibold">AI Mentor</h1>
-              <p className="text-xs text-slate-500 dark:text-zinc-400">
-                Goal Analyzer, Skill Gaps, Dependencies & Roadmap Architect
+              <p className="text-xs text-[var(--text-secondary)]">
+                Goal analysis, skill gaps, dependencies, and roadmap planning
               </p>
             </div>
           </div>
           <button
             onClick={handleGenerateRoadmap}
             disabled={generatingRoadmap || data.goals.length === 0}
-            className="btn-primary inline-flex items-center gap-2 rounded-xl px-3.5 py-2 text-xs font-semibold disabled:opacity-50"
+            className="btn-primary inline-flex items-center gap-2 px-3.5 py-2 text-xs font-medium disabled:opacity-50"
           >
             {generatingRoadmap ? (
-              <Loader2 className="h-3.5 w-3.5 animate-spin" />
+              <Loader2 className="h-3.5 w-3.5 animate-spin" strokeWidth={1.5} />
             ) : (
-              <Compass className="h-3.5 w-3.5" />
+              <Compass className="h-3.5 w-3.5" strokeWidth={1.5} />
             )}
-            Generate My Roadmap
+            Generate Roadmap
           </button>
         </div>
 
@@ -161,25 +153,25 @@ function AssistantContent() {
               }`}
             >
               {msg.role === 'assistant' && (
-                <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-indigo-500/15 text-indigo-500">
-                  <Sparkles className="h-4 w-4" />
+                <div className="flex h-7 w-7 shrink-0 items-center justify-center rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-subtle)] text-[var(--text-secondary)]">
+                  <Bot className="h-3.5 w-3.5" strokeWidth={1.5} />
                 </div>
               )}
               <div
-                className={`max-w-[85%] rounded-2xl px-4 py-3 text-sm leading-relaxed ${
+                className={`max-w-[85%] rounded-lg px-4 py-3 text-sm leading-relaxed ${
                   msg.role === 'user'
-                    ? 'bg-gradient-to-br from-indigo-600 to-violet-600 text-white shadow-md shadow-indigo-500/20'
-                    : 'border border-slate-200/80 bg-white/60 text-slate-800 dark:border-white/[0.08] dark:bg-white/[0.03] dark:text-zinc-200'
+                    ? 'bg-[#2563EB] text-white'
+                    : 'border border-[var(--border-subtle)] bg-[var(--bg-canvas)] text-[var(--text-primary)]'
                 }`}
               >
                 <div className="whitespace-pre-wrap">{renderFormattedText(msg.content)}</div>
                 {msg.follow_up_questions && msg.follow_up_questions.length > 0 && (
-                  <div className="mt-3 flex flex-wrap gap-1.5 border-t border-slate-200/70 pt-3 dark:border-white/10">
+                  <div className="mt-3 flex flex-wrap gap-1.5 border-t border-[var(--border-subtle)] pt-3">
                     {msg.follow_up_questions.map((q, i) => (
                       <button
                         key={i}
                         onClick={() => setInput(q)}
-                        className="rounded-lg border border-indigo-500/25 bg-indigo-500/10 px-2.5 py-1 text-left text-[11px] font-medium text-indigo-600 transition hover:bg-indigo-500/20 dark:text-indigo-300"
+                        className="btn-secondary px-2.5 py-1 text-left text-[11px] font-medium text-[var(--text-secondary)] hover:text-[var(--text-primary)]"
                       >
                         {q}
                       </button>
@@ -188,24 +180,24 @@ function AssistantContent() {
                 )}
               </div>
               {msg.role === 'user' && (
-                <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-slate-200 text-slate-700 dark:bg-zinc-800 dark:text-zinc-200">
-                  <User className="h-4 w-4" />
+                <div className="flex h-7 w-7 shrink-0 items-center justify-center rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-subtle)] text-[var(--text-secondary)]">
+                  <User className="h-3.5 w-3.5" strokeWidth={1.5} />
                 </div>
               )}
             </div>
           ))}
           {sending && (
-            <div className="flex items-center gap-2 text-xs text-slate-500 dark:text-zinc-400">
-              <Loader2 className="h-4 w-4 animate-spin text-indigo-500" />
-              Analyzing goals, dependencies, and realistic timelines...
+            <div className="flex items-center gap-2 text-xs text-[var(--text-secondary)]">
+              <Loader2 className="h-4 w-4 animate-spin" strokeWidth={1.5} />
+              Analyzing goals and timelines...
             </div>
           )}
           <div ref={bottomRef} />
         </div>
 
-        <div className="border-t border-slate-200/80 p-4 dark:border-white/10">
+        <div className="border-t border-[var(--border-subtle)] p-4">
           {error && (
-            <div className="mb-2 rounded-lg bg-rose-500/10 px-3 py-2 text-xs text-rose-500">
+            <div className="mb-2 rounded-lg border border-red-500/30 bg-red-500/10 px-3 py-2 text-xs text-red-500">
               {error}
             </div>
           )}
@@ -215,19 +207,19 @@ function AssistantContent() {
                 key={m.label}
                 type="button"
                 onClick={() => setInput(m.prompt)}
-                className="rounded-full border border-indigo-500/25 bg-indigo-500/10 px-2.5 py-1 text-[10px] font-semibold text-indigo-400 transition hover:bg-indigo-500/20"
+                className="btn-secondary px-2.5 py-1 text-[11px] font-medium text-[var(--text-secondary)] hover:text-[var(--text-primary)]"
               >
                 {m.label}
               </button>
             ))}
           </div>
-          <div className="mb-2 flex items-center justify-between">
+          <div className="mb-2">
             <button
               type="button"
               onClick={() => setInput(EXAMPLE_PROMPT)}
-              className="text-[11px] font-medium text-indigo-500 hover:underline"
+              className="text-xs font-medium text-[#2563EB] hover:underline"
             >
-              Try example: &ldquo;Become an AI Engineer & achieve financial independence by 2036&rdquo;
+              Use example: &ldquo;Become an AI Engineer & achieve financial independence by 2036&rdquo;
             </button>
           </div>
           <form
@@ -241,15 +233,15 @@ function AssistantContent() {
               type="text"
               value={input}
               onChange={(e) => setInput(e.target.value)}
-              placeholder="Tell me your goals, current skills, and daily available hours..."
-              className="flex-1 rounded-xl border border-slate-200 bg-transparent px-4 py-2.5 text-sm outline-none focus:border-indigo-500 dark:border-white/10"
+              placeholder="Describe your goals, current skills, and daily available hours..."
+              className="flex-1 rounded-lg border border-[var(--border-subtle)] bg-transparent px-4 py-2 text-sm outline-none focus:border-[#2563EB]"
             />
             <button
               type="submit"
               disabled={sending || !input.trim()}
-              className="inline-flex items-center gap-1.5 rounded-xl bg-indigo-600 px-4 py-2.5 text-sm font-semibold text-white transition hover:bg-indigo-500 disabled:opacity-50"
+              className="btn-primary inline-flex items-center gap-1.5 px-4 py-2 text-sm font-medium disabled:opacity-50"
             >
-              <Send className="h-4 w-4" />
+              <Send className="h-4 w-4" strokeWidth={1.5} />
               Send
             </button>
           </form>
@@ -258,30 +250,30 @@ function AssistantContent() {
 
       {/* Extracted Goals Sidebar */}
       <div className="space-y-4">
-        <div className="glass-card rounded-2xl p-5">
+        <div className="glass-card p-5">
           <h2 className="flex items-center gap-2 text-sm font-semibold">
-            <Target className="h-4 w-4 text-indigo-500" />
+            <Target className="h-4 w-4 text-[var(--text-secondary)]" strokeWidth={1.5} />
             Extracted Goals ({data.goals.length})
           </h2>
-          <p className="mt-1 text-xs text-slate-500 dark:text-zinc-400">
-            Automatically structured from your planning conversation.
+          <p className="mt-1 text-xs text-[var(--text-secondary)]">
+            Structured from your planning conversation.
           </p>
-          <div className="mt-4 space-y-3">
+          <div className="mt-4 space-y-2.5">
             {data.goals.map((g) => (
               <div
                 key={g.id}
-                className="rounded-xl border border-slate-200/70 p-3 dark:border-white/10"
+                className="rounded-lg border border-[var(--border-subtle)] p-3"
               >
                 <div className="flex items-start justify-between gap-2">
                   <div className="text-xs font-semibold">{g.title}</div>
-                  <span className="shrink-0 rounded-md bg-indigo-500/10 px-1.5 py-0.5 text-[10px] font-semibold uppercase text-indigo-500">
+                  <span className="shrink-0 rounded-[4px] border border-[var(--border-subtle)] px-1.5 py-0.5 text-[10px] font-medium uppercase text-[var(--text-secondary)]">
                     {g.horizon === 'short_term' ? 'Short' : 'Long'}
                   </span>
                 </div>
-                <p className="mt-1 text-[11px] text-slate-500 dark:text-zinc-400">
+                <p className="mt-1 text-xs text-[var(--text-secondary)]">
                   {g.description}
                 </p>
-                <div className="mt-2 flex items-center justify-between text-[10px] text-slate-400">
+                <div className="mt-2 flex items-center justify-between text-[11px] text-[var(--text-secondary)]">
                   <span>Target: {g.target_date || 'TBD'}</span>
                   <span className="uppercase">{g.priority}</span>
                 </div>
@@ -296,7 +288,7 @@ function AssistantContent() {
 
 export default function AssistantPage() {
   return (
-    <Suspense fallback={<div className="p-6 text-sm">Loading AI Assistant...</div>}>
+    <Suspense fallback={<div className="p-6 text-sm">Loading AI Mentor...</div>}>
       <AssistantContent />
     </Suspense>
   );
